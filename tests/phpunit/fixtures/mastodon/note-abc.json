@@ -1,0 +1,11 @@
+{
+ "id": "https://far.example/notes/abc",
+ "type": "Note",
+ "attributedTo": "https://far.example/actors/alice",
+ "url": "https://far.example/@alice/abc",
+ "published": "2023-12-30T08:00:00Z",
+ "content": "<p>A note worth boosting.</p>",
+ "to": [
+  "https://www.w3.org/ns/activitystreams#Public"
+ ]
+}

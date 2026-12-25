@@ -1,0 +1,57 @@
+{
+	"collected_at": "2024-04-01T08:00:00.000Z",
+	"collector": 12,
+	"timezone": "Europe/Paris",
+	"source": "https://www.facebook.com/allactivity",
+	"count": 6,
+	"items": [
+		{
+			"url": "https://www.facebook.com/examplepage/posts/pfbid0AAA111?__cft__[0]=tracking",
+			"text": "Example Page shared a link. Our spring fair opens https://fair.example/2024 Public 10:15 View",
+			"lines": "Example Page shared a link.\nOur spring fair opens https://fair.example/2024\nPublic\n10:15\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		},
+		{
+			"url": "https://www.facebook.com/examplepage/posts/pfbid0AAA111?comment_id=555",
+			"text": "Example Page commented on their own post. Thanks everyone! Public 10:20 View",
+			"lines": "Example Page commented on their own post.\nThanks everyone!\nPublic\n10:20\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		},
+		{
+			"url": "https://www.facebook.com/sam.sample/posts/pfbid0BBB222?comment_id=777",
+			"text": "Example Page commented on Sam Sample's post. Great work! Friends 11:00 View",
+			"lines": "Example Page commented on Sam Sample's post.\nGreat work!\nFriends\n11:00\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		},
+		{
+			"url": "https://www.facebook.com/sam.sample/posts/pfbid0BBB222?comment_id=777&reply_comment_id=888",
+			"text": "Example Page replied to Sam Sample's comment. Agreed. 11:05 View",
+			"lines": "Example Page replied to Sam Sample's comment.\nAgreed.\n11:05\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		},
+		{
+			"url": "https://www.facebook.com/sam.sample/posts/pfbid0CCC333",
+			"text": "Example Page likes Sam Sample's post. 12:00 View",
+			"lines": "Example Page likes Sam Sample's post.\n12:00\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		},
+		{
+			"url": "https://www.facebook.com/examplepage/photos/a.1/4444444444",
+			"text": "Example Page updated their profile picture. 12:30 View",
+			"lines": "Example Page updated their profile picture.\n12:30\nView",
+			"tail": "",
+			"day": "2024-03-15",
+			"mode": "view"
+		}
+	]
+}

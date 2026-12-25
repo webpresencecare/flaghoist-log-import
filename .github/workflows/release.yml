@@ -1,0 +1,51 @@
+# Publishes a GitHub release when a version tag is pushed (git tag v0.1.0, then push the tag; GitHub Desktop: History,
+# right-click the commit, Create Tag, then Push). The release carries <slug>.zip with a <slug>/ root folder; GitHub
+# publishes its sha256 digest, which the bundled update library checks before installing an update. The release notes
+# start with the plugin's "Requires at least" and "Requires PHP" headers: the updater passes them on to WordPress, which
+# then refuses the update on a site that is too old. The release is made as a draft, its notes are read back, and
+# only then is it published.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build the zip (checks that the tag matches the plugin version)
+        run: bash bin/build-zip.sh "$GITHUB_REF_NAME"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=$(ls dist/*.zip)
+          slug=$(basename "$zip" .zip)
+          # What this version needs, read from the main file's headers. No release without both.
+          requires_wp=$(sed -n 's/^[[:space:]]*\*[[:space:]]*Requires at least:[[:space:]]*//p' "$slug.php" | head -n 1 | tr -d '[:space:]')
+          requires_php=$(sed -n 's/^[[:space:]]*\*[[:space:]]*Requires PHP:[[:space:]]*//p' "$slug.php" | head -n 1 | tr -d '[:space:]')
+          for value in "$requires_wp" "$requires_php"; do
+            if ! [[ "$value" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
+              echo "::error::$slug.php must give a version (X.Y or X.Y.Z) in both headers, Requires at least and Requires PHP."
+              exit 1
+            fi
+          done
+          # The notes given here come first, GitHub's generated notes after them. A draft first: the release is not
+          # public, and no site is offered it, before its notes are checked.
+          notes="Requires at least: $requires_wp"$'\n'"Requires PHP: $requires_php"$'\n'
+          gh release create "$GITHUB_REF_NAME" "$zip" --title "$slug $GITHUB_REF_NAME" --generate-notes --notes "$notes" --verify-tag --draft
+          # The updater reads the two lines from the notes: make sure they are there, each on its own line.
+          body=$(gh release view "$GITHUB_REF_NAME" --json body --jq .body | tr -d '\r')
+          if ! grep -qx "Requires at least: $requires_wp" <<<"$body" || ! grep -qx "Requires PHP: $requires_php" <<<"$body"; then
+            echo "::error::The release is still a draft: its notes do not carry the Requires at least and Requires PHP lines, each on its own line. Correct the notes on GitHub and publish the draft there, or delete the draft and run this job again."
+            exit 1
+          fi
+          gh release edit "$GITHUB_REF_NAME" --draft=false

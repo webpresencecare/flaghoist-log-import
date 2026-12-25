@@ -1,0 +1,28 @@
+[
+	{
+		"timestamp": 1500000000,
+		"data": [ { "post": "CafÃ© with @[100000000000001:2048:Sam Sample] https://example.com/page" } ],
+		"attachments": [
+			{ "data": [ { "media": { "uri": "your_facebook_activity/posts/media/Mobileuploads_1/12345678901.png", "creation_timestamp": 1500000000, "description": "" } } ] },
+			{ "data": [ { "external_context": { "url": "https://example.com/page" } } ] }
+		],
+		"title": "Jane Example updated her status."
+	},
+	{
+		"timestamp": 1500100000,
+		"data": [ { "post": "A short clip" } ],
+		"attachments": [ { "data": [ { "media": { "uri": "your_facebook_activity/posts/media/videos_1/987654321.mp4" } } ] } ]
+	},
+	{
+		"timestamp": 1500200000,
+		"attachments": [ { "data": [ { "media": { "uri": "your_facebook_activity/posts/media/stickers_used/sticker.png" } } ] } ]
+	},
+	{
+		"timestamp": 1500300000,
+		"attachments": [ { "data": [ { "external_context": { "url": "https://www.facebook.com/sam.sample/posts/123456789" } } ] } ]
+	},
+	{
+		"timestamp": 0,
+		"data": [ { "post": "No believable date" } ]
+	}
+]

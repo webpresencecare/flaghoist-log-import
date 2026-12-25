@@ -1,0 +1,7 @@
+{
+ "id": "https://social.example/users/me",
+ "type": "Person",
+ "preferredUsername": "me",
+ "name": "Me Example",
+ "url": "https://social.example/@me"
+}

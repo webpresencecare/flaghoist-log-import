@@ -1,0 +1,20 @@
+# PHPStan level 8, on PHP 8.4 (composer install brings PHPStan and the WordPress stubs):
+# vendor/bin/phpstan analyse -c phpstan.neon.dist. On GitHub: ci.yml.
+parameters:
+    level: 8
+    phpVersion:
+        min: 80400
+        max: 80599
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    paths:
+        - flaghoist-log-import.php
+        - uninstall.php
+        - includes
+    bootstrapFiles:
+        - stubs/constants.php
+    # Flaghoist Log, which this plugin imports onto: its sibling clone (locally and in CI).
+    scanDirectories:
+        - ../flaghoist-log/includes
+    scanFiles:
+        - stubs/wp-cli.php

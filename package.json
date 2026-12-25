@@ -1,0 +1,28 @@
+{
+  "name": "flaghoist-log-import",
+  "version": "0.1.9",
+  "private": true,
+  "description": "Flaghoist Log Import: the Import screen.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build import=./import/index.js --webpack-src-dir=src/admin --output-path=build/admin",
+    "postbuild": "node bin/guard-build.mjs",
+    "start": "wp-scripts start import=./import/index.js --webpack-src-dir=src/admin --output-path=build/admin",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:style": "wp-scripts lint-style \"src/**/*.scss\"",
+    "format": "wp-scripts format src tests/e2e"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "38.0.1"
+  },
+  "dependencies": {
+    "@wordpress/a11y": "5.4.1",
+    "@wordpress/api-fetch": "8.4.1",
+    "@wordpress/components": "45.2.1",
+    "@wordpress/dataviews": "22.3.1",
+    "@wordpress/date": "6.4.1",
+    "@wordpress/element": "10.4.1",
+    "@wordpress/i18n": "7.4.1",
+    "@wordpress/icons": "21.2.1"
+  }
+}

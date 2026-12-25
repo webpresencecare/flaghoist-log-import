@@ -1,0 +1,10 @@
+{
+ "id": "https://far.example/actors/alice",
+ "type": "Person",
+ "preferredUsername": "alice",
+ "name": "Alice Example",
+ "url": "https://far.example/@alice",
+ "publicKey": {
+  "publicKeyPem": "not kept"
+ }
+}

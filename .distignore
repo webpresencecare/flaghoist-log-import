@@ -1,0 +1,29 @@
+# Left out of the release zip (bin/build-zip.sh): one path per line, relative to the plugin folder.
+# build/ (the compiled Import screen), tools/ (the Facebook link collector) and docs/ ship in the zip.
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+node_modules
+src
+tests
+bin
+stubs
+dist
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+composer.json
+composer.lock
+vendor
+package.json
+package-lock.json
+README.md
+CONTRIBUTING.md
+SECURITY.md
+CLAUDE.md
+TODO.md
+DONE.md
+.phpunit.result.cache
+phpunit-single.xml.dist

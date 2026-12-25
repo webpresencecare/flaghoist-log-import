@@ -1,0 +1,140 @@
+# Checks every push to main and every pull request (Playwright stays local: it needs a running WordPress site):
+# php -l on PHP 8.4 and 8.5, WordPress coding standards, PHPStan level 8 on PHP 8.4, JavaScript
+# and style lint with a fresh build equal to the committed build/, PHPUnit (multisite and single site) on the newest
+# WordPress release and the nightly, each with PHP 8.4 and 8.5. A green tick on the commit before tagging a release.
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: php -l on every PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            out=$(php -l "$f" 2>&1) || { echo "$out"; status=1; }
+          done < <(find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0)
+          exit $status
+
+  standards:
+    name: Coding standards and PHPStan (PHP 8.4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Flaghoist Log, which this plugin imports onto, next to it (as locally): PHPStan reads its classes, the tests load it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: webpresencecare/flaghoist-log
+          path: .flaghoist-log
+          persist-credentials: false
+      - name: Flaghoist Log next to the plugin
+        run: mv .flaghoist-log ../flaghoist-log
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: PHPCS
+        run: vendor/bin/phpcs --standard=phpcs.xml.dist
+      - name: PHPStan level 8
+        run: vendor/bin/phpstan analyse -c phpstan.neon.dist --no-progress --memory-limit=1G
+
+  javascript:
+    name: JavaScript (lint, build up to date)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint:js
+      - run: npm run lint:style
+      - name: A fresh build must equal the committed build/
+        run: |
+          npm run build
+          if ! git diff --exit-code -- build/ || [ -n "$(git status --porcelain -- build/)" ]; then
+            echo "::error::build/ is out of date: run npm run build and commit the result."
+            exit 1
+          fi
+
+  phpunit:
+    name: PHPUnit multisite and single site (PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.4', '8.5' ]
+        # release: the newest WordPress release (the version sites run); nightly: the next version, to see changes coming.
+        wp: [ release, nightly ]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wp_tests
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_NAME: wp_tests
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_HOST: 127.0.0.1:3306
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Flaghoist Log, which this plugin imports onto, next to it (as locally): PHPStan reads its classes, the tests load it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: webpresencecare/flaghoist-log
+          path: .flaghoist-log
+          persist-credentials: false
+      - name: Flaghoist Log next to the plugin
+        run: mv .flaghoist-log ../flaghoist-log
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+          extensions: mysqli, zip, intl, sodium
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: WordPress and its test library
+        env:
+          WP_BUILD: ${{ matrix.wp }}
+        run: bash bin/install-wp-tests.sh "$RUNNER_TEMP/wp"
+      - name: PHPUnit
+        env:
+          WP_TESTS_DIR: ${{ runner.temp }}/wp/develop/tests/phpunit
+          WP_TESTS_CONFIG_FILE_PATH: ${{ runner.temp }}/wp/wp-tests-config.php
+        run: |
+          vendor/bin/phpunit
+          vendor/bin/phpunit -c phpunit-single.xml.dist
+

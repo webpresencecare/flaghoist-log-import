@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- PHPUnit on a single site (no multisite): the tests in tests/phpunit/single, on a test database (setup in
+     README.md, Development; on GitHub: ci.yml). -->
+<phpunit
+	bootstrap="tests/phpunit/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	convertDeprecationsToExceptions="true"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+>
+	<php>
+		<ini name="error_reporting" value="-1"/>
+	</php>
+	<testsuites>
+		<testsuite name="flaghoist-log-import-single">
+			<directory suffix="Test.php">tests/phpunit/single</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

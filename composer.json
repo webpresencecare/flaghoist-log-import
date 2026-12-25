@@ -1,0 +1,39 @@
+{
+	"name": "webpresencecare/flaghoist-log-import",
+	"description": "Flaghoist Log Import: brings the posts you already made on social networks onto your Flaghoist Log timeline. Composer only installs the check tools (no runtime dependency).",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "Patricia BT",
+			"homepage": "https://patriciabt.com"
+		}
+	],
+	"require": {
+		"php": ">=8.4"
+	},
+	"require-dev": {
+		"php-stubs/wordpress-stubs": "7.2.0",
+		"phpcompatibility/php-compatibility": "10.0.0-alpha2",
+		"phpcompatibility/phpcompatibility-wp": "3.0.0-alpha2",
+		"phpstan/extension-installer": "1.4.4",
+		"phpstan/phpstan": "2.4.1",
+		"phpunit/phpunit": "9.6.39",
+		"squizlabs/php_codesniffer": "3.13.6",
+		"szepeviktor/phpstan-wordpress": "2.0.5",
+		"wp-coding-standards/wpcs": "3.4.1",
+		"yoast/phpunit-polyfills": "1.1.5"
+	},
+	"config": {
+		"platform": {
+			"php": "8.4"
+		},
+		"sort-packages": true,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		}
+	},
+	"minimum-stability": "alpha",
+	"prefer-stable": true
+}

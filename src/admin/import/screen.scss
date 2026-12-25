@@ -1,0 +1,152 @@
+/**
+ * The Import screen: cards, the form, the progress bar, the reports.
+ * Controls keep WordPress's own look.
+ */
+// DataViews styles (DataForm and DataViews), inlined from the package:
+// DataViews is bundled, not provided by WordPress.
+@use "@wordpress/dataviews/build-style/style";
+
+.flaghoist-log-import-screen {
+	max-width: 72rem;
+	margin-block-start: 1rem;
+}
+
+.flaghoist-log-import-notice {
+	margin: 0 0 1rem;
+
+	p {
+		margin: 0 0 0.5em;
+
+		&:last-child {
+			margin-block-end: 0;
+		}
+	}
+}
+
+.flaghoist-log-import-card {
+	margin-block-end: 1rem;
+
+	.components-card__header {
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.components-notice {
+		margin: 0 0 1rem;
+	}
+}
+
+.flaghoist-log-import-card-title {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: 2px;
+	}
+}
+
+.flaghoist-log-import-subtitle {
+	margin: 1.5rem 0 0.5rem;
+	font-size: 0.875rem;
+}
+
+.flaghoist-log-import-status {
+	font-weight: 500;
+}
+
+.flaghoist-log-import-table {
+	padding: 0;
+}
+
+.flaghoist-log-import-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+	margin-block-start: 1.5rem;
+
+	&.is-start {
+		justify-content: flex-start;
+	}
+}
+
+.flaghoist-log-import-confirm .components-notice {
+	margin: 0 0 1rem;
+}
+
+.flaghoist-log-import-label {
+	display: block;
+	margin-block-end: 0.5rem;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.flaghoist-log-import-help {
+	margin-block: 0.5rem 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.flaghoist-log-import-file {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.flaghoist-log-import-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: center;
+}
+
+.flaghoist-log-import-file-name {
+	display: block;
+	color: #757575;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.flaghoist-log-import-report,
+.flaghoist-log-import-final {
+	max-width: 60rem;
+}
+
+.flaghoist-log-import-list {
+	margin: 0.5rem 0 1rem 1.5em;
+	list-style: disc;
+}
+
+.flaghoist-log-import-progress {
+
+	label {
+		display: block;
+		margin-block-end: 0.5rem;
+		font-weight: 500;
+	}
+
+	progress {
+		display: block;
+		width: min(100%, 40rem);
+		height: 1.25rem;
+		accent-color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.flaghoist-log-import-counts {
+	font-variant-numeric: tabular-nums;
+}
+
+.flaghoist-log-import-entries {
+	margin-block-end: 1rem;
+}

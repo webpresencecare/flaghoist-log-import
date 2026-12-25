@@ -1,0 +1,254 @@
+{
+ "@context": "https://www.w3.org/ns/activitystreams",
+ "id": "outbox.json",
+ "type": "OrderedCollection",
+ "totalItems": 11,
+ "orderedItems": [
+  {
+   "id": "https://social.example/users/me/statuses/1/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-01T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "cc": [
+    "https://social.example/users/me/followers"
+   ],
+   "object": {
+    "id": "https://social.example/users/me/statuses/1",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/1",
+    "published": "2024-01-01T10:00:00Z",
+    "content": "<p>Hello from the archive. <a href=\"https://social.example/tags/demo\" class=\"mention hashtag\" rel=\"tag\">#<span>demo</span></a> <a href=\"https://news.example/story\" rel=\"nofollow noopener\" target=\"_blank\">news.example/story</a></p>",
+    "to": [
+     "https://www.w3.org/ns/activitystreams#Public"
+    ],
+    "cc": [
+     "https://social.example/users/me/followers"
+    ],
+    "contentMap": {
+     "en": "<p>Hello from the archive. <a href=\"https://social.example/tags/demo\" class=\"mention hashtag\" rel=\"tag\">#<span>demo</span></a> <a href=\"https://news.example/story\" rel=\"nofollow noopener\" target=\"_blank\">news.example/story</a></p>"
+    },
+    "attachment": [
+     {
+      "type": "Document",
+      "mediaType": "image/png",
+      "url": "/media_attachments/files/111/original/red-dot.png",
+      "name": "A red dot"
+     }
+    ],
+    "tag": [
+     {
+      "type": "Hashtag",
+      "name": "#demo",
+      "href": "https://social.example/tags/demo"
+     }
+    ],
+    "likes": {
+     "totalItems": 3
+    },
+    "shares": {
+     "totalItems": 1
+    }
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/2/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-02T10:00:00Z",
+   "to": [
+    "https://social.example/users/me/followers"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/2",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/2",
+    "published": "2024-01-02T10:00:00Z",
+    "content": "<p>Only for my followers.</p>",
+    "to": [
+     "https://social.example/users/me/followers"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p>Only for my followers.</p>"
+    }
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/3/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-03T10:00:00Z",
+   "to": [
+    "https://other.example/users/friend"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/3",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/3",
+    "published": "2024-01-03T10:00:00Z",
+    "content": "<p><span class=\"h-card\"><a href=\"https://other.example/@friend\" class=\"u-url mention\">@<span>friend</span></a></span> a direct message</p>",
+    "to": [
+     "https://other.example/users/friend"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p><span class=\"h-card\"><a href=\"https://other.example/@friend\" class=\"u-url mention\">@<span>friend</span></a></span> a direct message</p>"
+    }
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/4/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-04T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/4",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/4",
+    "published": "2024-01-04T10:00:00Z",
+    "content": "<p>And a second post in my own thread.</p>",
+    "to": [
+     "https://www.w3.org/ns/activitystreams#Public"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p>And a second post in my own thread.</p>"
+    },
+    "inReplyTo": "https://social.example/users/me/statuses/1"
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/5/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-05T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/5",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/5",
+    "published": "2024-01-05T10:00:00Z",
+    "content": "<p>My answer to a friend.</p>",
+    "to": [
+     "https://www.w3.org/ns/activitystreams#Public"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p>My answer to a friend.</p>"
+    },
+    "inReplyTo": "https://other.example/users/friend/statuses/500"
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/6/activity",
+   "type": "Announce",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-06T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "object": "https://far.example/notes/abc"
+  },
+  {
+   "id": "https://social.example/users/me/statuses/7/activity",
+   "type": "Announce",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-07T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "object": "https://gone.example/users/x/statuses/9"
+  },
+  {
+   "id": "https://social.example/users/me/statuses/8/activity",
+   "type": "Announce",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-08T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "object": "https://social.example/users/me/statuses/1"
+  },
+  {
+   "id": "https://social.example/users/me/likes/1",
+   "type": "Like",
+   "actor": "https://social.example/users/me",
+   "object": "https://other.example/users/friend/statuses/500"
+  },
+  {
+   "id": "https://social.example/users/me/statuses/9/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "yesterday",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/9",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/9",
+    "published": "yesterday",
+    "content": "<p>No real date.</p>",
+    "to": [
+     "https://www.w3.org/ns/activitystreams#Public"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p>No real date.</p>"
+    }
+   }
+  },
+  {
+   "id": "https://social.example/users/me/statuses/10/activity",
+   "type": "Create",
+   "actor": "https://social.example/users/me",
+   "published": "2024-01-10T10:00:00Z",
+   "to": [
+    "https://www.w3.org/ns/activitystreams#Public"
+   ],
+   "cc": [],
+   "object": {
+    "id": "https://social.example/users/me/statuses/10",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/me",
+    "url": "https://social.example/@me/10",
+    "published": "2024-01-10T10:00:00Z",
+    "content": "<p>A clip.</p>",
+    "to": [
+     "https://www.w3.org/ns/activitystreams#Public"
+    ],
+    "cc": [],
+    "contentMap": {
+     "en": "<p>A clip.</p>"
+    },
+    "attachment": [
+     {
+      "type": "Document",
+      "mediaType": "video/mp4",
+      "url": "/media_attachments/files/111/original/clip.mp4",
+      "name": ""
+     }
+    ]
+   }
+  }
+ ]
+}

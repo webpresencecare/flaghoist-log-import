@@ -1,0 +1,16 @@
+{
+ "id": "500",
+ "uri": "https://other.example/users/friend/statuses/500",
+ "url": "https://other.example/@friend/500",
+ "created_at": "2023-12-31T09:00:00.000Z",
+ "content": "<p>What is your favourite colour?</p>",
+ "language": "en",
+ "account": {
+  "acct": "friend",
+  "display_name": "Friend Example",
+  "url": "https://other.example/@friend"
+ },
+ "media_attachments": [],
+ "card": null,
+ "tags": []
+}

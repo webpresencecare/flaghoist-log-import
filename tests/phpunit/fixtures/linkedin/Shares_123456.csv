@@ -1,0 +1,8 @@
+﻿Date,ShareLink,ShareCommentary,SharedUrl,MediaUrl,Visibility
+2024-05-14 09:21:33,https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7000000000000000001,"Line one""
+""Line two with https://lnkd.in/abc123",,,MEMBER_NETWORK
+2024-05-15 10:00:00,https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7000000000000000002,"Only for my connections",,,CONNECTIONS
+2024-05-16 11:00:00,https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7000000000000000003,"Worth reading",https://www.linkedin.com/posts/someone-example_activity-7000000000000000099-abcd,,MEMBER_NETWORK
+2024-05-17 12:00:00,https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7000000000000000004,,https://example.org/page,,MEMBER_NETWORK
+not a date,https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7000000000000000005,"Lost in time",,,MEMBER_NETWORK
+2024-05-18,,,,,MEMBER_NETWORK
