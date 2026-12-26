@@ -40,7 +40,7 @@ final class Cli {
 	 * ## OPTIONS
 	 *
 	 * <path>
-	 * : The export: a file or folder inside the project folder or the uploads folder.
+	 * : The export: a file or folder inside the folder that holds WordPress's folder, or inside the uploads folder.
 	 *
 	 * --account=<id>
 	 * : The Flaghoist Log account the posts belong to (Flaghoist, Log settings, Accounts).
@@ -270,7 +270,7 @@ final class Cli {
 	 * : Also make private the published entries never seen in these files.
 	 *
 	 * [--report=<file>]
-	 * : Write the full result as JSON (inside the project or uploads folder).
+	 * : Write the full result as JSON (inside the folder that holds WordPress's folder, or inside the uploads folder).
 	 *
 	 * [--apply]
 	 * : Write the addresses and privacy changes.

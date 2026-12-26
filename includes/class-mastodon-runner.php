@@ -2,14 +2,14 @@
 /**
  * Runs a Mastodon (ActivityPub archive) import: prepares a job from the archive, reports what it would do (dry run),
  * then imports in resumable steps. Same rules as the other runners: only the archive API (through Wall); oldest first;
- * what is already on the wall is skipped before anything is read or fetched; the state is saved after every post;
+ * what is already on the timeline is skipped before anything is read or fetched; the state is saved after every post;
  * every problem is listed with its reason; nothing is stamped "now".
  *
  * What is different: the pictures come out of the archive (nothing to download), but the posts that boosts, replies
  * and quotes refer to are only addresses, so they are looked up on their servers (public, read only;
  * Mastodon_Resolver). A boost whose original is gone is kept as "Reposted a deleted post", as on Bluesky. Who could see
  * a post decides its status: public and unlisted are published, followers-only is private (with the audience note the
- * wall's review tool shows), and direct messages are left out unless asked for (then private too).
+ * timeline's review tool shows), and direct messages are left out unless asked for (then private too).
  *
  * @package Flaghoist\Log_Import
  */
@@ -328,7 +328,7 @@ final class Mastodon_Runner {
 
 	/**
 	 * Puts a picture of the archive in the Media Library, marked as an import copy, with its alt text (kept as written
-	 * by the author; an empty one is given the wall's default when the entry is saved).
+	 * by the author; an empty one is given the timeline's default when the entry is saved).
 	 *
 	 * @param string $bytes File content.
 	 * @param string $key   What it is in the archive (for its file name).

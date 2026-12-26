@@ -1,12 +1,12 @@
 {
   "name": "flaghoist-log-import",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "description": "Flaghoist Log Import: the Import screen.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "wp-scripts build import=./import/index.js --webpack-src-dir=src/admin --output-path=build/admin",
-    "postbuild": "node bin/guard-build.mjs",
+    "postbuild": "node bin/guard-build.mjs && node bin/third-party-notices.js",
     "start": "wp-scripts start import=./import/index.js --webpack-src-dir=src/admin --output-path=build/admin",
     "lint:js": "wp-scripts lint-js src",
     "lint:style": "wp-scripts lint-style \"src/**/*.scss\"",

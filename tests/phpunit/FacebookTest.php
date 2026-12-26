@@ -131,7 +131,7 @@ class FacebookTest extends Import_TestCase {
 	}
 
 	/**
-	 * An entry put on the wall directly (for the address matching).
+	 * An entry put on the timeline directly (for the address matching).
 	 */
 	private function wall_entry( string $text, string $iso, string $kind = 'post', array $more = array() ): int {
 		$id = Wall::insert(
@@ -492,7 +492,7 @@ class FacebookTest extends Import_TestCase {
 		$this->assertSame( 'https://www.facebook.com/photo/?fbid=123456789', Facebook_Links::canonical_url( 'https://www.facebook.com/photo/?fbid=123456789&set=a.987654321' ), 'The album is left out: the importer writes the photo alone.' );
 		$this->assertSame( '', Facebook_Links::canonical_url( 'https://www.facebook.com/jane.example' ) );
 		$this->assertSame( '', Facebook_Links::canonical_url( 'https://example.com/jane/posts/1' ) );
-		// The order Facebook gave is kept: addresses already on the wall compare equal.
+		// The order Facebook gave is kept: addresses already on the timeline compare equal.
 		$this->assertSame( 'https://www.facebook.com/jane.example/posts/pfbid0X1?reply_comment_id=6&comment_id=5', Facebook_Links::comment_url( 'https://www.facebook.com/jane.example/posts/pfbid0X1?reply_comment_id=6&comment_id=5&__tn__=R' ) );
 		$this->assertSame( 'https://www.facebook.com/jane.example/posts/pfbid0X1?comment_id=5', Facebook_Links::comment_url( 'https://www.facebook.com/jane.example/posts/pfbid0X1?__cft__[0]=x&comment_id=5' ) );
 		$this->assertSame( '', Facebook_Links::comment_url( 'https://www.facebook.com/jane.example/posts/pfbid0X1' ) );
@@ -708,7 +708,7 @@ class FacebookTest extends Import_TestCase {
 		$this->assertCount( 6, $items );
 		$this->assertSame( '2024-03-15', $items[0]['day'] );
 
-		// An older collector cut an emoji in two: the lone half is dropped, the file is read.
+		// A file whose long text was cut in the middle of an emoji: the lone half is dropped, the file is read.
 		$path          = trailingslashit( wp_upload_dir()['basedir'] ) . 'facebook-test-old.json';
 		$this->files[] = $path;
 		file_put_contents( $path, '{"items":[{"url":"https://www.facebook.com/jane.example/posts/pfbid0E","text":"Cut here \ud83d"}]}' );

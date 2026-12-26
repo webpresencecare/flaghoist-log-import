@@ -319,7 +319,7 @@ export default function StartForm( { sources, accounts, onPrepared, notify } ) {
 					'flaghoist-log-import'
 				),
 				description: __(
-					'Older collector files do not record it.',
+					'Used only when the file does not record one.',
 					'flaghoist-log-import'
 				),
 				elements: [
@@ -365,7 +365,7 @@ export default function StartForm( { sources, accounts, onPrepared, notify } ) {
 			flag(
 				'update_text',
 				__(
-					'Update the text of entries already on the timeline (a newer collector file brings the full texts an older one cut); an entry edited by hand is left alone',
+					'Update the text of entries already on the timeline (when this file has the full texts that an earlier file had cut); an entry edited by hand is left alone',
 					'flaghoist-log-import'
 				)
 			),

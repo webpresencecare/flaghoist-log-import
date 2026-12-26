@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: flaghoist-log
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,13 @@ An import keeps its files (your export, and copies of the posts you answered wit
 Deleting the plugin deletes its import files on every site. The imported entries stay on the timeline: they are Flaghoist Log's.
 
 == Changelog ==
+
+= 0.1.10 =
+* Facebook link collector (tools/facebook-link-collector.js): a row's text is no longer cut at 20,000 characters, so a very long Page post keeps its end.
+* Docs: the facebook-links command uses the site's time zone unless you give --timezone (the docs said it read the zone saved in the files).
+* Clearer words: the message about a path that cannot be read names the folder exactly (the folder that holds WordPress's folder, or the uploads folder), and the Facebook Page options say what a collector file holds (a time zone, full texts) instead of speaking of older collector files.
+* The release zip now holds a translations template (languages/flaghoist-log-import.pot) and build/third-party-notices.txt: the npm packages inside the built scripts, each with its version and license.
+* Docs: the collector's page describes its files by what they hold; the developer docs explain the two names in the code that differ from the screens' (wall for the timeline, workspace for a project); the readme says what the browser tests need.
 
 = 0.1.9 =
 * Facebook: a photo post gets its address whatever its album is called (before, only in the albums Facebook names itself).

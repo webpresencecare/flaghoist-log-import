@@ -215,5 +215,8 @@ class CoreTest extends Import_TestCase {
 		$this->assertWPError( $missing );
 		$this->assertWPError( $outside );
 		$this->assertSame( $missing->get_error_message(), $outside->get_error_message() );
+		// The message names the two folders that allowed_path() really accepts.
+		$this->assertStringContainsString( 'the folder that holds WordPress’s folder', $missing->get_error_message() );
+		$this->assertStringContainsString( 'the uploads folder', $missing->get_error_message() );
 	}
 }

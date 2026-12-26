@@ -1,13 +1,13 @@
 <?php
 /**
  * Reads a Facebook PAGE's history from Activity-log files made by the link collector (tools/facebook-link-collector.js)
- * and maps it to wall items.
+ * and maps it to timeline items.
  *
  * Used when no data export exists for a Page: the rows the Activity log shows are then the only copy of the Page's posts.
- * A row gives the text (on one line unless the collector is version 12 or later, which keeps the line breaks), the day,
+ * A row gives the text (on one line in `text`; with its line breaks in `lines`, when the file has that field), the day,
  * the minute, the post's own address and the audience; it gives no picture. So a Page post becomes a text entry with its
  * real address and date; the comments the Page wrote become replies (a comment under one of the Page's own posts, when
- * that post is on the wall, becomes the next post of a thread, as on X and Bluesky).
+ * that post is on the timeline, becomes the next post of a thread, as on X and Bluesky).
  *
  * Rows that are not something the Page wrote are left out and counted: likes and reactions, profile picture / cover
  * photo / bio changes, albums, and rows with no words left once Facebook's own wording is removed (a picture or a video
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Activity-log rows of a Facebook Page -> wall items.
+ * Activity-log rows of a Facebook Page -> timeline items.
  *
  * @phpstan-type Row array{url: string, text: string, tail: string, day: string, lines: string}
  * @phpstan-type Entry array{item: array<string, mixed>, link_url: string, ref: string, notes: list<string>, self_parent: string, audience: string}
@@ -41,8 +41,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Facebook_Activity_Mapper {
 
 	/**
-	 * How long the collector's one-line `text` is at most (before version 12 nothing longer was kept, apart from the
-	 * row's last 80 characters).
+	 * How long the collector's one-line `text` is at most (a row without `lines` keeps nothing longer, apart from its
+	 * last 80 characters in `tail`).
 	 */
 	public const TEXT_CUT = 1500;
 
@@ -292,9 +292,9 @@ final class Facebook_Activity_Mapper {
 	}
 
 	/**
-	 * The remote id of a row on the wall: the account and the row's own address (the Activity log gives no post id, but
-	 * each row's "View" address is that post's or comment's own). The account is part of it so the same Page post can be
-	 * copied to a second account (a Page that was renamed and is also kept under its old name).
+	 * The remote id of a row on the timeline: the account and the row's own address (the Activity log gives no post id,
+	 * but each row's "View" address is that post's or comment's own). The account is part of it so the same Page post
+	 * can be copied to a second account (a Page that was renamed and is also kept under its old name).
 	 *
 	 * @param int    $account_id The account.
 	 * @param string $url        From clean_url().
@@ -336,8 +336,8 @@ final class Facebook_Activity_Mapper {
 	}
 
 	/**
-	 * The text as wall blocks. A web address Facebook shortened for display ("https://example.com/long-pa.../") is no
-	 * longer a working address: it is kept as text, not as a link.
+	 * The text as timeline blocks. A web address Facebook shortened for display ("https://example.com/long-pa.../") is
+	 * no longer a working address: it is kept as text, not as a link.
 	 *
 	 * @param string $text The Page's words (plain text).
 	 * @return array{html: string, shortened: int} Shortened: how many such addresses.

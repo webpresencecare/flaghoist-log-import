@@ -15,8 +15,7 @@ Flaghoist Log Import then uses that file.
 2. **One year at a time:** at the top of the list, **Filters, Date**: choose a start and an end date (for example
    1 January to 31 December 2021) and apply. The Date filter takes one year at most.
 3. Open the browser console (F12, Console; in Firefox type `allow pasting` and press Enter the first time), paste the
-   whole content of `facebook-link-collector.js` and press Enter. A box appears at the bottom right saying `ready`;
-   `flaghoistCollect.version` shows the version (12).
+   whole content of `facebook-link-collector.js` and press Enter. A box appears at the bottom right saying `ready`.
 4. `flaghoistCollect.probe()` shows how many rows the collector sees.
 5. `flaghoistCollect.start()`: the page scrolls by itself and the box shows how many rows it has and how far back it got.
    It stops by itself after 90 seconds with nothing new (or type `flaghoistCollect.stop()`) and downloads
@@ -30,7 +29,8 @@ and compares them with what was collected; a month marked `<-- not collected` ne
 
 ## 2. Use the files
 
-The commands below take files inside the folder that holds WordPress or inside the uploads folder.
+The commands below take files inside the folder that holds WordPress's folder (one level above WordPress) or inside the
+uploads folder.
 
 ### Your profile: fill in addresses and audiences
 
@@ -44,8 +44,9 @@ wp flaghoist-log-import facebook-links /path/to/fb-comments-2021.json --account=
 
 Read the numbers and the report, then run the same command again with `--apply`. Only EMPTY addresses are filled, an
 ambiguous match is never written, and an entry whose audience was not plain "Public" becomes private (Friends, Friends
-of friends, Custom, Only me, and any group, even a public one). Files made by version 12 record the browser's time zone;
-for older files add `--timezone=Europe/Paris` (the browser's zone).
+of friends, Custom, Only me, and any group, even a public one). This command does not read the time zone the
+files record: it takes the site's. When the browser's zone was another one, always add `--timezone=Europe/Paris` (the
+browser's zone); the report says whether the times were used.
 
 | Option | What it does |
 |---|---|
@@ -54,7 +55,7 @@ for older files add `--timezone=Europe/Paris` (the browser's zone).
 | `--comments` | Fill the comments (log posts of kind reply) from files collected on the Comments page, instead of the posts. |
 | `--no-privacy` | Do not make entries private. |
 | `--unseen-private` | Also make private every published Facebook entry of that kind that appears in none of the files given (nothing says it was public). Use it only once ALL the files of that kind are given. Only the account's own imported entries are touched. |
-| `--timezone=<zone>` | The time zone the browser showed the times in, for files that do not record it. |
+| `--timezone=<zone>` | The time zone the browser showed the times in. Without it, the site's time zone is used. |
 | `--report=<file>` | Also write the full lists (matched, ambiguous, unmatched) as JSON. |
 
 An entry you made public in the audience review (Flaghoist, All log posts: the Audience filter and "Make public") is
@@ -83,9 +84,9 @@ have no paragraphs.
 | `--page=<name>` | The Page's name as the rows write it, when it cannot be read from them. |
 | `--update-text` | Entries already on the timeline get this file's text when it has the same words (see below). |
 
-**Refreshing texts:** an older collector cut long texts. Collect again with version 12 and import the new file with
-`--update-text` (on the Import screen: the option in the Page settings): entries already on the timeline get their full
-text; an entry you edited by hand is left alone and listed.
+**Refreshing texts:** a file whose rows have no `lines` (the whole row) holds long texts cut at 1500 characters. Collect
+again with this collector and import the new file with `--update-text` (on the Import screen: the option in the Page
+settings): entries already on the timeline get their full text; an entry you edited by hand is left alone and listed.
 
 **Changed addresses:** Facebook does not keep a post's address stable between sessions. A row whose address is new is
 compared with the account's entries at the same minute, posts with posts and comments with comments: the one with the

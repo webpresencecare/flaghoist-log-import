@@ -1,10 +1,11 @@
 <?php
 /**
- * The one place that talks to Flaghoist Log. Everything the importer needs from the wall goes through here: the archive
- * API (Log's public functions) and the helpers Log already has for reading posts, link cards, pictures and LinkedIn
- * pages (Log's public classes). A change in Log means editing this file only.
+ * The one place that talks to Flaghoist Log. Everything the importer needs from the timeline (`wall` in the code, of
+ * Flaghoist Log and here: this class has its name) goes through here: the archive API (Log's public functions) and the
+ * helpers Log already has for reading posts, link cards, pictures and LinkedIn pages (Log's public classes). A change
+ * in Log means editing this file only.
  *
- * The importer never writes the wall's data directly and never creates a network or an account.
+ * The importer never writes the timeline's data directly and never creates a network or an account.
  *
  * @package Flaghoist\Log_Import
  */
@@ -68,7 +69,7 @@ final class Wall {
 	// The archive API.
 
 	/**
-	 * Puts a post on the wall.
+	 * Puts a post on the timeline.
 	 *
 	 * @param array<string, mixed> $item Archive item (Log's docs/developer/archive-api.md).
 	 * @return int|WP_Error Post id.
@@ -118,7 +119,7 @@ final class Wall {
 	}
 
 	/**
-	 * Tells the wall its entries changed outside an insert or update (its year counts are cleared).
+	 * Tells the timeline its entries changed outside an insert or update (its year counts are cleared).
 	 *
 	 * @return void
 	 */
@@ -410,10 +411,10 @@ final class Wall {
 		return Linkedin_Page::redirect_target( $location );
 	}
 
-	// The wall's stored names, for reading entries (Facebook address matching).
+	// The timeline's stored names, for reading entries (Facebook address matching).
 
 	/**
-	 * The wall's post type.
+	 * The timeline's post type.
 	 *
 	 * @return string
 	 */

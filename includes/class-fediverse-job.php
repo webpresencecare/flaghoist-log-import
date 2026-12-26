@@ -230,7 +230,7 @@ final class Fediverse_Job {
 			return true;
 		}
 
-		// A reply to the account's own earlier post, which is on the wall, is a thread (a post with its parent).
+		// A reply to the account's own earlier post, which is on the timeline, is a thread (a post with its parent).
 		$original    = (string) $entry['original'];
 		$self_parent = (string) $entry['self_parent'];
 		if ( '' !== $self_parent ) {
@@ -279,7 +279,7 @@ final class Fediverse_Job {
 					$item['reference_url'] = (string) $copy['url'];
 				}
 			} elseif ( 'repost' === $item['kind'] ) {
-				// As on Bluesky, on purpose: the wall says "Reposted a deleted post", with the boost's date.
+				// As on Bluesky, on purpose: the timeline says "Reposted a deleted post", with the boost's date.
 				$item['quoted'] = array(
 					'url'         => $original,
 					'unavailable' => true,
@@ -304,7 +304,7 @@ final class Fediverse_Job {
 		}
 		$audience = (string) $entry['audience'];
 		if ( '' !== $audience ) {
-			// The note the wall's Audience column and review filter show.
+			// The note the timeline's Audience column and review filter show.
 			$item['audience'] = $audience;
 		}
 

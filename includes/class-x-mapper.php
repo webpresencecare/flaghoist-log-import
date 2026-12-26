@@ -15,7 +15,7 @@
  *   The archive keeps only the id and the screen name of what you answered, never its text, so the copy is just the
  *   author;
  * - a reply to your own post: a reply too, and the runner makes it a thread (a post with a parent) when the parent is
- *   on the wall;
+ *   on the timeline;
  * - a post whose text links to another post and is not a reply: kind `quote`, the link removed from the text;
  * - a retweet: kind `repost`, with the original's author and what the archive kept of its text (the first 140
  *   characters).
@@ -456,7 +456,7 @@ final class X_Mapper {
 
 	/**
 	 * The text of a post as blocks: paragraphs, line breaks, web addresses and @mentions as links (the mention to the
-	 * profile on X), hashtags left as text (the wall links them to its own archive). Works on plain text.
+	 * profile on X), hashtags left as text (the timeline links them to its own archive). Works on plain text.
 	 *
 	 * @param string $text Plain text.
 	 * @return string '' when there is no text.

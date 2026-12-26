@@ -1,8 +1,9 @@
 # Command line
 
 For large exports, or to import without a browser tab open, use WP-CLI on the server. On a multisite network add `--url=` for
-the site. Files must be inside the project folder or the uploads folder. A job runs one step at a time: the command waits for
-none and refuses while the Import screen is running a step of the same job.
+the site. Files must be inside the folder that holds WordPress's folder (one level above WordPress), or inside the uploads
+folder. A job runs one step at a time: the command waits for none and refuses while the Import screen is running a step of
+the same job.
 
 ## `wp flaghoist-log-import run <file> --account=<id>`
 

@@ -5,6 +5,11 @@ Flaghoist Log Import requires Flaghoist Log and writes **only** through its publ
 `flaghoist_log_archive_begin_batch()` / `_end_batch()`, `flaghoist_log_find_network_by_key()`). It never writes the timeline's
 tables or meta directly, never creates a network or an account, and never sends anything.
 
+**Names in the code.** Two things have one name on the screens and another in the code, in Flaghoist Log and so here. The
+**timeline** is `wall` in the code: the adapter class `Wall` (`includes/class-wall.php`, the one place that talks to
+Flaghoist Log), `Facebook_Links::wall_posts()`. A **project** is a `workspace`: an account's `workspace_id`, as Flaghoist Log
+gives it. Flaghoist Log's names are stored on sites and used by other plugins, so they stay, and this plugin follows them.
+
 ## Sources, readers and runners
 
 A **source** (`Sources`) is a registry entry: a key, a label, the protocol that selects it (or none), the

@@ -2,15 +2,15 @@
 /**
  * Fills the missing "View on the platform" address of imported Facebook entries from rows the person collected in
  * their own logged-in browser (tools/facebook-link-collector.js), and applies the audience those rows show. Facebook's
- * export has no ids or addresses, so the only way to a link is to match a collected row to a wall entry by the start of
- * its text and its day and minute. Anything ambiguous is left alone and listed.
+ * export has no ids or addresses, so the only way to a link is to match a collected row to a timeline entry by the
+ * start of its text and its day and minute. Anything ambiguous is left alone and listed.
  *
  * Only an EMPTY address is ever written and nothing else is changed but the status (private, with the audience note)
  * of entries whose row says they were not public. Every write goes through the archive API (Wall::update()); entries are
- * read with WordPress's queries on the wall's own names (Wall::post_type(), Wall::meta_key(), Wall::kind_taxonomy()).
- * A dry run is the default (the `facebook-links` command).
+ * read with WordPress's queries on the timeline's own names (Wall::post_type(), Wall::meta_key(),
+ * Wall::kind_taxonomy()). A dry run is the default (the `facebook-links` command).
  *
- * Collector files of every version are read, those older versions of the collector saved included (the same format).
+ * A collector file is read with or without its `timezone` and its rows' `lines` (the same format otherwise).
  *
  * @package Flaghoist\Log_Import
  */
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Matching of collected Facebook addresses to imported wall entries.
+ * Matching of collected Facebook addresses to imported timeline entries.
  *
  * @phpstan-type When array{day: string|null, minute: int|null}
  * @phpstan-type Row array{url: string, text: string, time: int|null, tail: string, day: string}
@@ -61,10 +61,11 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * The start of a wall entry's text, as it is looked for in a collected row: cut before the first web address (the
-	 * page may show a link's text differently from the export, e.g. without "https://") and reduced by normalize().
+	 * The start of a timeline entry's text, as it is looked for in a collected row: cut before the first web address
+	 * (the page may show a link's text differently from the export, e.g. without "https://") and reduced by
+	 * normalize().
 	 *
-	 * @param string $text A wall entry's plain text.
+	 * @param string $text A timeline entry's plain text.
 	 * @return string
 	 */
 	public static function prefix_of( string $text ): string {
@@ -160,10 +161,10 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * How a collected row's date and time sit with a wall entry's own (in the time zone Facebook displayed).
+	 * How a collected row's date and time sit with a timeline entry's own (in the time zone Facebook displayed).
 	 *
 	 * @param array{day: string|null, minute: int|null} $when  The row's.
-	 * @param array{day: string, minute: int}           $local The wall entry's, in that time zone.
+	 * @param array{day: string, minute: int}           $local The timeline entry's, in that time zone.
 	 * @return string ok (the minute agrees, and the day when the row shows one), day (only the day is known and agrees),
 	 *                bad (they disagree), unknown (nothing to compare).
 	 */
@@ -199,17 +200,17 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * Matches wall entries to collected rows.
+	 * Matches timeline entries to collected rows.
 	 *
-	 * Text finds the candidates (the start of the wall text inside the row); the row's day and minute then confirm or
-	 * reject them, and settle entries that start the same way. An entry with almost no text, only a link or none at all
-	 * is matched by the minute alone, and only when the row shows its day too and exactly one row fits. Two rows at the
-	 * same minute with the same start of text are paired one to one: they are interchangeable. If the time zone is wrong
-	 * (the minutes of the surest matches do not agree), times are ignored.
+	 * Text finds the candidates (the start of the timeline text inside the row); the row's day and minute then confirm
+	 * or reject them, and settle entries that start the same way. An entry with almost no text, only a link or none at
+	 * all is matched by the minute alone, and only when the row shows its day too and exactly one row fits. Two rows at
+	 * the same minute with the same start of text are paired one to one: they are interchangeable. If the time zone is
+	 * wrong (the minutes of the surest matches do not agree), times are ignored.
 	 *
-	 * @param list<array{id: int, text: string, time: int, who?: string}>                            $posts    Wall entries without an address (time: unix seconds, UTC).
+	 * @param list<array{id: int, text: string, time: int, who?: string}>                            $posts    Timeline entries without an address (time: unix seconds, UTC).
 	 * @param list<array{url?: string, text?: string, time?: int|null, tail?: string, day?: string}> $items    Collected rows (time: unix seconds or null).
-	 * @param array<int, string>                                                                     $existing Addresses some wall entry already has (never given to a second entry).
+	 * @param array<int, string>                                                                     $existing Addresses some timeline entry already has (never given to a second entry).
 	 * @param array<string, mixed>                                                                   $options  comments (true: addresses are comments', see comment_url(), and a comment found by its day and minute alone is accepted when it is the only one at that minute); timezone (DateTimeZone the rows were displayed in; default the site's); trust_time (true when the zone was given explicitly: times are used without the self-check).
 	 * @return array{matched: array<int, string>, by: array<int, string>, ambiguous: array<int, string>, unmatched: list<int>, ignored: int, time_agreement: float|null, time_used: bool}
 	 */
@@ -248,7 +249,7 @@ final class Facebook_Links {
 		}//end foreach
 		$clean = array_values( $clean );
 
-		// What each wall entry looks like.
+		// What each timeline entry looks like.
 		$info     = array();
 		$prefixes = array();
 		foreach ( $posts as $post ) {
@@ -274,7 +275,7 @@ final class Facebook_Links {
 			}
 		}//end foreach
 
-		// Do the rows' times agree with the wall's? Judged on entries whose text alone points at one address.
+		// Do the rows' times agree with the timeline's? Judged on entries whose text alone points at one address.
 		$agree = 0;
 		$total = 0;
 		foreach ( $posts as $post ) {
@@ -327,7 +328,8 @@ final class Facebook_Links {
 					$kind = 'day and minute';
 				}
 				// A short comment (or an emoji) is found by its minute, and a minute is shared with other rows (group
-				// comments are in the files but not on the wall): the row must also name the person the comment answered.
+				// comments are in the files but not on the timeline): the row must also name the person the comment
+				// answered.
 				if ( $comments && '' !== $kind && 'text' !== $kind && '' !== $info[ $id ]['who'] && false === mb_strpos( $item['norm'], $info[ $id ]['who'], 0, 'UTF-8' ) ) {
 					$kind = '';
 				}
@@ -402,8 +404,8 @@ final class Facebook_Links {
 				$result['by'][ $id ]      = $list[0]['kind'] . ( 'ok' === $best_state ? ' + minute' : ( 'day' === $best_state ? ' + day' : '' ) );
 			}//end foreach
 		}//end foreach
-		// Comments only: what is left is matched by its day and minute alone when it is the only wall comment AND the
-		// only unused row at that minute.
+		// Comments only: what is left is matched by its day and minute alone when it is the only timeline comment AND
+		// the only unused row at that minute.
 		if ( $comments && $use_time ) {
 			$slots = array();
 			foreach ( $posts as $post ) {
@@ -443,7 +445,7 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * The wall's arguments for entries of a network, with or without the kind reply.
+	 * The timeline's arguments for entries of a network, with or without the kind reply.
 	 *
 	 * @param string                   $network_key Network key.
 	 * @param bool                     $replies     Only replies (true) or everything but replies (false).
@@ -616,7 +618,7 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * Every address a wall entry already has, on any network (so a collected address is never given twice).
+	 * Every address a timeline entry already has, on any network (so a collected address is never given twice).
 	 *
 	 * @param bool $comments Whether to read comment addresses.
 	 * @return list<string>
@@ -667,7 +669,7 @@ final class Facebook_Links {
 		$json = (string) Files::read( $real );
 		$data = json_decode( $json, true );
 		if ( null === $data ) {
-			// Older collectors cut long rows at a fixed length, which can split an emoji in two: JavaScript writes the
+			// A file whose long rows were cut at a fixed length may hold an emoji split in two: JavaScript writes the
 			// half as a lone \udXXX escape and PHP refuses it. This is JSON text, not HTML.
 			$json = (string) preg_replace( '/\\\\ud[89ab][0-9a-f]{2}(?!\\\\ud[c-f][0-9a-f]{2})/i', '', $json );
 			$json = (string) preg_replace( '/(?<!\\\\ud[89ab][0-9a-f]{2})\\\\ud[c-f][0-9a-f]{2}/i', '', $json );
@@ -741,8 +743,8 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * Whether an audience means the wall entry must not be public: anything but a plain "Public" (a group, even a public
-	 * one, counts as private).
+	 * Whether an audience means the timeline entry must not be public: anything but a plain "Public" (a group, even a
+	 * public one, counts as private).
 	 *
 	 * @param string $audience From audience_of().
 	 * @return bool
@@ -772,8 +774,8 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * Which wall entries must become private: those whose address is known (already on the entry, or just matched) and
-	 * whose row says the audience was not Public.
+	 * Which timeline entries must become private: those whose address is known (already on the entry, or just matched)
+	 * and whose row says the audience was not Public.
 	 *
 	 * @param array<int, string>    $matched     Post id => address just matched (not written yet).
 	 * @param array<string, string> $audiences   From audiences().
@@ -817,9 +819,9 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * One account's published Facebook wall entries of a kind whose audience no file told: they never appeared in the collected
-	 * rows (not found, or their group / deleted original is not listed). On request they are made private, since nothing
-	 * says they were public.
+	 * One account's published entries from Facebook, of a kind, whose audience no file told: they never appeared in
+	 * the collected rows (not found, or their group / deleted original is not listed). On request they are made private,
+	 * since nothing says they were public.
 	 *
 	 * @param bool             $comments    Comments (kind reply) or posts.
 	 * @param array<int, bool> $known       Ids with a known audience, from privacy_plan()['known'].
@@ -846,8 +848,8 @@ final class Facebook_Links {
 	}
 
 	/**
-	 * Whether a person made this entry public after reviewing it (the wall's list, "Make public", or any other way back
-	 * from private to published): a later run must never overrule that.
+	 * Whether a person made this entry public after reviewing it (the timeline's list, "Make public", or any other way
+	 * back from private to published): a later run must never overrule that.
 	 *
 	 * @param int $id Post id.
 	 * @return bool

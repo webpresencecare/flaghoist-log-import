@@ -1,9 +1,8 @@
-# Publishes a GitHub release when a version tag is pushed (git tag v0.1.0, then push the tag; GitHub Desktop: History,
-# right-click the commit, Create Tag, then Push). The release carries <slug>.zip with a <slug>/ root folder; GitHub
-# publishes its sha256 digest, which the bundled update library checks before installing an update. The release notes
-# start with the plugin's "Requires at least" and "Requires PHP" headers: the updater passes them on to WordPress, which
-# then refuses the update on a site that is too old. The release is made as a draft, its notes are read back, and
-# only then is it published.
+# Publishes a GitHub release when a version tag (vX.Y.Z, the plugin's Version header) is pushed. The release carries
+# <slug>.zip with a <slug>/ root folder; GitHub publishes its sha256 digest, which the bundled update library checks
+# before installing an update. The release notes start with the plugin's "Requires at least" and "Requires PHP" headers:
+# the updater passes them on to WordPress, which then refuses the update on a site that is too old. The release is made
+# as a draft, its notes are read back, and only then is it published.
 name: Release
 
 on:

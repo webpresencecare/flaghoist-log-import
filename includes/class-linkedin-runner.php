@@ -2,9 +2,9 @@
 /**
  * Runs a LinkedIn import: prepares a job from an export (a .zip, or one CSV), reports what it would do (dry run), then
  * imports in resumable steps. Same rules as the other runners: only Flaghoist Log's archive API (through Wall); posts go
- * in oldest first; what is already on the wall is skipped before anything is downloaded; the state is saved after every
- * item; every problem is listed with its reason; nothing is stamped "now"; what was not public on LinkedIn does not
- * become public here.
+ * in oldest first; what is already on the timeline is skipped before anything is downloaded; the state is saved after
+ * every item; every problem is listed with its reason; nothing is stamped "now"; what was not public on LinkedIn does
+ * not become public here.
  *
  * Differences from Bluesky: the export is small and holds everything, so the mapped posts are kept in the job; the
  * pictures and link cards come from the web (the export only has their addresses, LinkedIn's picture addresses expire,
@@ -170,7 +170,7 @@ final class Linkedin_Runner {
 		$own         = 0;
 		foreach ( $items as $entry ) {
 			$item = (array) $entry['item'];
-			// Already on the wall: nothing of it would be downloaded.
+			// Already on the timeline: nothing of it would be downloaded.
 			if ( Wall::find( $network_key, (string) $item['remote_post_id'] ) ) {
 				++$report['duplicates'];
 				continue;
@@ -460,7 +460,7 @@ final class Linkedin_Runner {
 
 	/**
 	 * The post a comment answered, or a repost or quote shared: a copy. A comment on a post LinkedIn does not show
-	 * without logging in becomes private, for review on the wall: it may have been made in a closed group or on a
+	 * without logging in becomes private, for review on the timeline: it may have been made in a closed group or on a
 	 * connections-only post.
 	 *
 	 * @param array<string, mixed> $entry The queue entry.
@@ -599,7 +599,7 @@ final class Linkedin_Runner {
 	 * @param string               $url   Its address.
 	 * @param array<string, mixed> $item  The post's archive item (for the title).
 	 * @param array<string, mixed> $state Job state (the attachment is recorded for cancel).
-	 * @param string               $alt   Its alt text on LinkedIn ('' for none: the wall then gives its default).
+	 * @param string               $alt   Its alt text on LinkedIn ('' for none: the timeline then gives its default).
 	 * @return int|WP_Error Attachment id.
 	 */
 	private static function picture( string $url, array $item, array &$state, string $alt = '' ) {

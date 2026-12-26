@@ -173,9 +173,9 @@ final class Friendica_Mapper {
 	}
 
 	/**
-	 * Friendica's rendered HTML as the wall's blocks, read and changed with the HTML API: a shortened link text
+	 * Friendica's rendered HTML as the timeline's blocks, read and changed with the HTML API: a shortened link text
 	 * ("example.org/2026/…") becomes the full address, a hashtag linked to the server's search becomes plain "#tag" (the
-	 * wall links hashtags to its own archive), then Log's own converter.
+	 * timeline links hashtags to its own archive), then Log's own converter.
 	 *
 	 * @param string $html Rendered HTML.
 	 * @return string Block markup.
@@ -653,7 +653,7 @@ final class Friendica_Mapper {
 		}//end if
 
 		// The copy comes from the file (for a reply to the account's own post too: used when that post is not on the
-		// wall); a deleted or non-public original is never copied, only its address kept.
+		// timeline); a deleted or non-public original is never copied, only its address kept.
 		$parent = '' !== $entry['original'] ? ( $parents[ $entry['original'] ] ?? null ) : null;
 		if ( is_array( $parent ) && self::withheld( $parent ) ) {
 			$entry['withheld'] = true;

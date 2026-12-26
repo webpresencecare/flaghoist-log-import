@@ -425,7 +425,7 @@ class XTest extends Import_TestCase {
 		$this->assertSame( Wall::COPIED, get_post_meta( $media[0], Entry::META_COPIED, true ) );
 		$this->assertSame( 'A small square', get_post_meta( $media[0], '_wp_attachment_image_alt', true ) );
 
-		// A reply to one's own post on the wall is a thread.
+		// A reply to one's own post on the timeline is a thread.
 		$thread = Wall::find( 'x', '1002' );
 		$this->assertSame( $first, wp_get_post_parent_id( $thread ) );
 		$this->assertSame( 'post', Taxonomies::get_kind( $thread ) );

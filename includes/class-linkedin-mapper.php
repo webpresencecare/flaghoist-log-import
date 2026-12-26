@@ -308,7 +308,7 @@ final class Linkedin_Mapper {
 
 	/**
 	 * The id a post is known by: the LinkedIn URN found in its address when there is one (so a re-import, or a post the
-	 * wall already holds, is recognized), else a stable hash.
+	 * timeline already holds, is recognized), else a stable hash.
 	 *
 	 * @param string $link Address of the post.
 	 * @param string $seed What to hash when the address has no URN.

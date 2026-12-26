@@ -41,7 +41,7 @@ Facebook gives no data export for Pages. Their posts are read from the Page's Ac
 [Facebook: the Activity log collector](facebook-collector.md).
 
 - **Imported**: the Page's posts and the comments it wrote, as text, with their real address, day and minute. No pictures.
-- **Options**: the time zone of the browser that collected the file (older files do not record it); "only before" a day, to
+- **Options**: the time zone of the browser that collected the file (used when the file does not record one); "only before" a day, to
   copy a renamed Page's old posts onto an account kept under its old name; refreshing the texts of entries already on the timeline
   from a newer collector file (an entry you edited by hand is left alone).
 

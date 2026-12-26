@@ -224,7 +224,7 @@ final class Sources {
 	}
 
 	/**
-	 * A path on the server, if it is inside a folder an import may read (the folder holding WordPress's folder, and
+	 * A path on the server, if it is inside a folder an import may read (the folder that holds WordPress's folder, and
 	 * the uploads folder; filter `flaghoist_log_import_allowed_roots`).
 	 *
 	 * @param string $path Path.
@@ -232,7 +232,7 @@ final class Sources {
 	 */
 	public static function allowed_path( string $path ) {
 		// One message for "missing" and "not allowed": the answer never tells which files exist on the server.
-		$refused = new WP_Error( 'flaghoist_log_import_path', __( 'That path cannot be read: it must exist inside the project folder or the uploads folder.', 'flaghoist-log-import' ) );
+		$refused = new WP_Error( 'flaghoist_log_import_path', __( 'That path cannot be read: it must exist inside the folder that holds WordPress’s folder, or inside the uploads folder.', 'flaghoist-log-import' ) );
 		$real    = realpath( trim( $path ) );
 		if ( false === $real ) {
 			return $refused;

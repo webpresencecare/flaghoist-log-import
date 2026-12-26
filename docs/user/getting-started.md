@@ -18,7 +18,8 @@
 1. **Import from**: choose the source. The account list then shows only the accounts that suit it.
 2. **Import onto**: the account.
 3. **Export file**: upload it (up to the size your server accepts, shown under the field), or, for a large archive, type its
-   **path on the server** (a folder, a `.zip` or a file inside the project folder or the uploads folder).
+   **path on the server** (a folder, a `.zip` or a file inside the folder that holds WordPress's folder, or inside the
+   uploads folder).
 4. **Options**, depending on the source: include your reposts and boosts; build link cards for shared links (the slow part);
    the time zone and an "only before" day for Facebook Page files; refresh texts from a newer collector file; import Mastodon
    direct messages as private entries.
@@ -95,5 +96,5 @@ Check it: the address of the folder's `index.php`, for example
 `https://example.com/wp-content/uploads/flaghoist-log-import/index.php`, must answer 403 Forbidden.
 
 Large exports are easier to import by their **path on the server** than by upload. Paths are accepted only inside the folder
-that contains the WordPress folder (the "project folder") and the uploads folder; a developer can change that list with the
-`flaghoist_log_import_allowed_roots` filter. Uploads are limited by PHP's `upload_max_filesize` and `post_max_size`.
+that holds WordPress's folder (one level above WordPress) and inside the uploads folder; a developer can change that list
+with the `flaghoist_log_import_allowed_roots` filter. Uploads are limited by PHP's `upload_max_filesize` and `post_max_size`.

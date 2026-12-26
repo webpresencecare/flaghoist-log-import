@@ -2,10 +2,10 @@
 /**
  * Runs a Facebook import: prepares a job from the export (.zip or folder), reports what it would do (dry run), then
  * imports in resumable steps. Same rules as the other runners: only the archive API (through Wall); oldest first; what
- * is already on the wall is skipped before anything is read or fetched; the state is saved after every post; every
+ * is already on the timeline is skipped before anything is read or fetched; the state is saved after every post; every
  * problem is listed with its reason; nothing is stamped "now".
  *
- * Everything is imported PUBLISHED (on purpose: the wall is reviewed before it goes live; the audience comes later
+ * Everything is imported PUBLISHED (on purpose: the timeline is reviewed before it goes live; the audience comes later
  * from the link collector, Facebook_Links). The pictures come out of the export itself; the link cards (one web request
  * each, plus the Wayback Machine for pages that are gone) are optional because years of links make them the slow part.
  *
@@ -373,7 +373,7 @@ final class Facebook_Runner {
 	 * @param string $bytes File content.
 	 * @param string $key   `facebook:<file name>` (names the file).
 	 * @param string $title Attachment title.
-	 * @param string $alt   Alt text, '' for none (the wall gives one when the entry is saved).
+	 * @param string $alt   Alt text, '' for none (the timeline gives one when the entry is saved).
 	 * @return int|WP_Error Attachment id.
 	 */
 	private static function store_picture( string $bytes, string $key, string $title, string $alt ): int|WP_Error {

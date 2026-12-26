@@ -1,8 +1,8 @@
 <?php
 /**
- * The Bluesky source: DAG-CBOR and CAR reading, the mapper, the dry run, a run onto the wall, duplicates on a second
- * run, blobs checked against their CID, and no request but public lookups. The CAR files are built here from made-up
- * records (never a real export).
+ * The Bluesky source: DAG-CBOR and CAR reading, the mapper, the dry run, a run onto the timeline, duplicates on a
+ * second run, blobs checked against their CID, and no request but public lookups. The CAR files are built here from
+ * made-up records (never a real export).
  *
  * @package Flaghoist\Log_Import
  */

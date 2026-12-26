@@ -1,7 +1,7 @@
 <?php
 /**
  * Uninstall: the job folders (uploaded exports, caches) and transients go on every site; imported entries stay on
- * Flaghoist Log's wall. See includes/class-uninstall.php.
+ * Flaghoist Log's timeline. See includes/class-uninstall.php.
  *
  * @package Flaghoist\Log_Import
  */

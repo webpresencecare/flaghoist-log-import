@@ -2,8 +2,8 @@
 /**
  * Runs a Facebook Page import from an Activity-log file (see Facebook_Activity_Mapper): prepares a job, reports what it
  * would do (dry run), then imports in resumable steps. Same rules as the other runners: only the archive API (through
- * Wall); oldest first; what is already on the wall is skipped; the state is saved after every entry; every problem is
- * listed; nothing is stamped "now".
+ * Wall); oldest first; what is already on the timeline is skipped; the state is saved after every entry; every problem
+ * is listed; nothing is stamped "now".
  *
  * The privacy rule of the Facebook profile import applies: an entry whose row shows an audience other than plain Public
  * is made private, its item's `audience` saying why (the same note `facebook-links` stores). A Page's own posts show no
@@ -34,7 +34,7 @@ final class Facebook_Activity_Runner {
 	/** The audience note of a comment whose row shows none (Log's review queue takes notes starting "Unknown"). */
 	public const NO_AUDIENCE = 'Unknown (the row shows no audience)';
 
-	/** How far from a row's minute an entry already on the wall may be, in seconds. */
+	/** How far from a row's minute an entry already on the timeline may be, in seconds. */
 	private const MINUTE_WINDOW = 60;
 
 	/**
@@ -47,8 +47,8 @@ final class Facebook_Activity_Runner {
 	 *                                         file does not say; default the site's); `before` (Y-m-d: only rows of
 	 *                                         earlier days, for copying a renamed Page's old posts to its old account);
 	 *                                         `page` (the Page's name as the rows give it, when it cannot be read from
-	 *                                         them); `update_text` (bool: entries already on the wall get this file's
-	 *                                         text when its words are the same).
+	 *                                         them); `update_text` (bool: entries already on the timeline get this
+	 *                                         file's text when its words are the same).
 	 * @return string|WP_Error The job id.
 	 */
 	public static function prepare( string $path, int $account_id, bool $owns_file = false, array $options = array() ): string|WP_Error {
@@ -383,7 +383,7 @@ final class Facebook_Activity_Runner {
 			Common::note( $state, $ref, (string) $note );
 		}
 
-		// A comment under one of the Page's own posts that is on the wall continues that post as a thread.
+		// A comment under one of the Page's own posts that is on the timeline continues that post as a thread.
 		$self_parent = (string) ( $entry['self_parent'] ?? '' );
 		if ( '' !== $self_parent ) {
 			$parent = Wall::find( (string) $state['network_key'], $self_parent );
@@ -399,7 +399,8 @@ final class Facebook_Activity_Runner {
 			Common::link_card( $item, $link_url, $state, $ref );
 		}
 
-		// The same note the facebook-links command stores, so the wall's Audience column and review filter show why.
+		// The same note the facebook-links command stores, so the timeline's Audience column and review filter show
+		// why.
 		$audience = self::private_audience( $entry );
 		if ( '' !== $audience ) {
 			$item['status']   = 'private';
@@ -419,8 +420,8 @@ final class Facebook_Activity_Runner {
 	}
 
 	/**
-	 * The entry already on the wall for a row, if any. First by remote id (the row's address). Facebook does NOT keep a
-	 * post's `pfbid` address stable: a later collection can give the same post another one (measured over two
+	 * The entry already on the timeline for a row, if any. First by remote id (the row's address). Facebook does NOT
+	 * keep a post's `pfbid` address stable: a later collection can give the same post another one (measured over two
 	 * days: about one row in six changed), so a row whose address is unknown is then looked for among this account's entries at the
 	 * same minute (±1): the one with the same words, or, when it is the only entry at that minute, that one (its text may
 	 * have been edited by hand). Each entry is taken by one row only (two identical shares in the same minute are two
@@ -517,9 +518,9 @@ final class Facebook_Activity_Runner {
 	}
 
 	/**
-	 * What an entry already on the wall would get from this file's text: nothing (same text), the new text (the same
-	 * words, only laid out differently or with a missing middle filled in: a newer collector file), or nothing because
-	 * its words differ (edited by hand since).
+	 * What an entry already on the timeline would get from this file's text: nothing (same text), the new text (the
+	 * same words, only laid out differently or with a missing middle filled in: a newer collector file), or nothing
+	 * because its words differ (edited by hand since).
 	 *
 	 * @param int    $post_id The entry.
 	 * @param string $html    The text this file gives, as blocks.
@@ -563,7 +564,8 @@ final class Facebook_Activity_Runner {
 	}
 
 	/**
-	 * Gives an entry already on the wall this file's text, when only its layout changed or a missing middle was filled in.
+	 * Gives an entry already on the timeline this file's text, when only its layout changed or a missing middle was
+	 * filled in.
 	 *
 	 * @param int                  $post_id The entry.
 	 * @param string               $html    The text this file gives.
@@ -591,7 +593,7 @@ final class Facebook_Activity_Runner {
 	}
 
 	/**
-	 * Cancels a job (the entries already imported stay on the wall).
+	 * Cancels a job (the entries already imported stay on the timeline).
 	 *
 	 * @param string $id Job id.
 	 * @return array{removed_pictures: int}|WP_Error

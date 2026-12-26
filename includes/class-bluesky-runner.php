@@ -4,12 +4,12 @@
  * steps.
  *
  * Rules it keeps (docs/developer/adding-a-source.md): it writes only through Flaghoist Log's archive API (Wall); posts go
- * in oldest first so a reply to yourself finds its parent; what is already on the wall is skipped before anything is
- * downloaded; the job's state is saved after every item and every stored picture, so stopping at any moment (a timeout,
- * a rate limit, closing the browser) loses at most the item in progress; a step stops after the post during which its
- * time runs out; only a problem that may go away (a time-out, a server error, a rate limit) pauses or holds anything
- * back, anything permanent is noted and the import goes on; every problem is listed with its reason, none is dropped
- * silently; nothing is ever stamped with "now".
+ * in oldest first so a reply to yourself finds its parent; what is already on the timeline is skipped before anything
+ * is downloaded; the job's state is saved after every item and every stored picture, so stopping at any moment (a
+ * timeout, a rate limit, closing the browser) loses at most the item in progress; a step stops after the post during
+ * which its time runs out; only a problem that may go away (a time-out, a server error, a rate limit) pauses or holds
+ * anything back, anything permanent is noted and the import goes on; every problem is listed with its reason, none is
+ * dropped silently; nothing is ever stamped with "now".
  *
  * @package Flaghoist\Log_Import
  */
@@ -268,7 +268,7 @@ final class Bluesky_Runner {
 
 			if ( Wall::find( $ctx['network_key'], (string) $item['remote_post_id'] ) ) {
 				++$report['duplicates'];
-				// Already on the wall: nothing of it would be downloaded.
+				// Already on the timeline: nothing of it would be downloaded.
 				continue;
 			}
 
@@ -417,10 +417,11 @@ final class Bluesky_Runner {
 	private static function process_slice( array $slice, Car_Reader $reader, array $ctx, array &$state, array &$cache, string $id, int $deadline ): true|WP_Error {
 		$key = $ctx['network_key'];
 
-		// Stage A: map each entry, drop what is already on the wall, find the thread parent, list the originals needed.
+		// Stage A: map each entry, drop what is already on the timeline, find the thread parent, list the originals
+		// needed.
 		$plan  = array();
 		$needs = array();
-		// Posts of this very slice: the ones before another are on the wall by the time it is reached, so a thread
+		// Posts of this very slice: the ones before another are on the timeline by the time it is reached, so a thread
 		// inside one slice works.
 		$in_slice = array();
 		foreach ( $slice as $entry ) {
@@ -447,7 +448,8 @@ final class Bluesky_Runner {
 			}
 			$expected = '' !== $m['self_parent'] && ( isset( $in_slice[ $m['self_parent'] ] ) || Wall::find( $key, $m['self_parent'] ) );
 			foreach ( $m['originals'] as $uri => $why ) {
-				// A thread: the parent is on the wall (or is imported just before this one), no copy of it is needed.
+				// A thread: the parent is on the timeline (or is imported just before this one), no copy of it is
+				// needed.
 				if ( $expected && 'reply_parent' === $why ) {
 					continue;
 				}
@@ -553,7 +555,7 @@ final class Bluesky_Runner {
 			Common::note( $state, $ref, $note );
 		}
 
-		// A reply to your own earlier post, which is on the wall, is a thread (kind post, with its parent).
+		// A reply to your own earlier post, which is on the timeline, is a thread (kind post, with its parent).
 		if ( $parent_id ) {
 			$item['kind']           = 'post';
 			$item['parent_post_id'] = $parent_id;
@@ -682,7 +684,7 @@ final class Bluesky_Runner {
 			return $snapshot;
 		}
 		if ( 'repost' === $kind ) {
-			// Kept as a trace, on purpose: the wall says "Reposted a deleted post", with the repost's date.
+			// Kept as a trace, on purpose: the timeline says "Reposted a deleted post", with the repost's date.
 			$item['quoted'] = array(
 				'url'         => (string) ( $item['reference_url'] ?? '' ),
 				'unavailable' => true,

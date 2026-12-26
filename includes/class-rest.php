@@ -10,8 +10,8 @@
  *   `export.<ext>` in a new folder of its own, `owns_file` true) or, for those Sources::may_use_paths() allows, from a
  *   path on this server (Sources::allowed_path()), and answers with the dry run.
  * - `jobs/<id>` (GET): an import with its report (and its dry run while it waits to start); (DELETE): Job::remove(),
- *   which cancels an unfinished import, then deletes every file it holds, the uploaded export included. Wall entries
- *   stay.
+ *   which cancels an unfinished import, then deletes every file it holds, the uploaded export included. Timeline
+ *   entries stay.
  * - `jobs/<id>/run` (POST): runs one step of about 20 seconds and answers with the summary (a paused import says until
  *   when). `jobs/<id>/cancel` (POST): stops an import and removes the pictures it copied that nothing uses. Both, and
  *   the delete, hold the job's lock (Job::lock(), shared with WP-CLI): two steps of one import never run together.
@@ -729,15 +729,14 @@ final class Rest {
 	 */
 	private static function too_large(): WP_Error {
 		$limit = size_format( wp_max_upload_size() );
-		return new WP_Error(
-			'flaghoist_log_import_too_large',
-			Sources::may_use_paths()
-				/* translators: %s: the server's upload size limit, such as 64 MB. */
-				? sprintf( __( 'That file is larger than this server accepts (%s). Copy it to the server and give its path instead, or use the command line.', 'flaghoist-log-import' ), $limit )
-				/* translators: %s: the server's upload size limit, such as 64 MB. */
-				: sprintf( __( 'That file is larger than this server accepts (%s). A network administrator can import it from the server or with the command line.', 'flaghoist-log-import' ), $limit ),
-			array( 'status' => 413 )
-		);
+		if ( Sources::may_use_paths() ) {
+			/* translators: %s: the server's upload size limit, such as 64 MB. */
+			$message = __( 'That file is larger than this server accepts (%s). Copy it to the server and give its path instead, or use the command line.', 'flaghoist-log-import' );
+		} else {
+			/* translators: %s: the server's upload size limit, such as 64 MB. */
+			$message = __( 'That file is larger than this server accepts (%s). A network administrator can import it from the server or with the command line.', 'flaghoist-log-import' );
+		}
+		return new WP_Error( 'flaghoist_log_import_too_large', sprintf( $message, $limit ), array( 'status' => 413 ) );
 	}
 
 
@@ -886,7 +885,7 @@ final class Rest {
 
 	/**
 	 * DELETE jobs/<id>: Job::remove(), as WP-CLI does: an unfinished import is cancelled first (the pictures it copied
-	 * that nothing uses go), then its folder and its uploaded export. Wall entries stay.
+	 * that nothing uses go), then its folder and its uploaded export. Timeline entries stay.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error

@@ -1,7 +1,7 @@
 <?php
 /**
- * Helpers every source shares: notes, link cards, inserting through the wall, copies of quoted posts, picture types,
- * text to blocks.
+ * Helpers every source shares: notes, link cards, inserting through the timeline, copies of quoted posts, picture
+ * types, text to blocks.
  *
  * @package Flaghoist\Log_Import
  */

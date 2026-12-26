@@ -1,6 +1,6 @@
 <?php
 /**
- * A runner for the test source of RestTest (`restfake`): real job folders, two queued items, no wall writes. It
+ * A runner for the test source of RestTest (`restfake`): real job folders, two queued items, no timeline writes. It
  * records what it was given, and each step ends the job (or pauses it, when asked).
  *
  * @package Flaghoist\Log_Import

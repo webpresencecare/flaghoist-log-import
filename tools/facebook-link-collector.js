@@ -5,8 +5,8 @@
  * YOUR OWN browser, on YOUR OWN Activity log (or profile), logged in as you: it reads the rows the page shows while you
  * let it scroll, remembers each row's address, words, day, time and audience, and saves a small JSON file. Nothing is
  * sent anywhere, no password is asked for or used; it only reads the page you are looking at and clicks nothing.
- * Then `wp flaghoist-log-import facebook-links <file>` matches those rows to the wall, or the Import screen imports a
- * Page's file (see docs/user/facebook-collector.md).
+ * Then `wp flaghoist-log-import facebook-links <file>` matches those rows to the timeline, or the Import screen imports
+ * a Page's file (see docs/user/facebook-collector.md).
  *
  * How: open the Activity log, open the browser console (F12, Console), paste this whole file, press Enter, then:
  *   flaghoistCollect.probe()   // looks at what is on screen now and shows what it found: CHECK THIS FIRST
@@ -15,7 +15,10 @@
  *   flaghoistCollect.owner( 'YourProfileName' )   // only on a timeline: count only facebook.com/NAME/posts/... addresses
  *
  * Facebook changes its page markup often: if probe() finds nothing, note what it printed and the script can be adjusted.
- * The file format is the one older versions of this collector saved (version 12); the plugin reads both.
+ * The file: `items` (one per row: `url`, `text` on one line and cut at 1500 characters, `lines` the whole row with its
+ * line breaks, `tail` its last 80 characters, `day`), `timezone` (the browser's time zone) and `collector` (this
+ * script's number, also flaghoistCollect.version; the plugin does not read it). The plugin also reads files without
+ * `timezone` and rows without `lines` (the time zone is then the one given with the import, and long texts stay cut).
  */
 ( function () {
 	'use strict';
@@ -454,7 +457,7 @@
 				items.set( url, {
 					url,
 					text: cut( full, 0, 1500 ),
-					lines: cut( lines( raw ), 0, 20000 ), // v12: the whole row, not cut (its line breaks separate day, header, text and footer).
+					lines: lines( raw ), // The whole row, not cut (its line breaks separate day, header, text and footer).
 					tail: cut( full, -80 ), // The time sits at the end of a row; a long text is cut above and would lose it.
 					day: dayOf( row ),
 					time: null,

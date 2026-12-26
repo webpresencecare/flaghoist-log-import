@@ -388,7 +388,7 @@ final class Mastodon_Mapper {
 	}
 
 	/**
-	 * Whether an attachment is a video or audio file (the wall keeps neither from an upload).
+	 * Whether an attachment is a video or audio file (the timeline keeps neither from an upload).
 	 *
 	 * @param mixed $attachment Attachment.
 	 * @return bool
@@ -499,7 +499,7 @@ final class Mastodon_Mapper {
 			$item['stats_snapshot'] = $stats;
 		}
 
-		// A reply to one of your own posts (the author is you): a thread when that post is on the wall.
+		// A reply to one of your own posts (the author is you): a thread when that post is on the timeline.
 		$self_parent = '';
 		if ( 'reply' === $kind && str_starts_with( $reference_url, rtrim( (string) $ctx['actor'], '/' ) . '/' ) ) {
 			$self_parent = $reference_url;

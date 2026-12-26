@@ -2,12 +2,12 @@
 /**
  * Runs an X / Twitter import: prepares a job from an archive (a folder, a .zip, or tweets.js), reports what it would do
  * (dry run), then imports in resumable steps. Same rules as the other runners: only the archive API (through Wall);
- * oldest first; what is already on the wall is skipped before anything is read or fetched; the state is saved after
+ * oldest first; what is already on the timeline is skipped before anything is read or fetched; the state is saved after
  * every post; every problem is listed with its reason; nothing is stamped "now".
  *
  * What is different: the pictures come out of the archive itself (nothing to download), a reply to your own post becomes
- * a thread when its parent is on the wall, and the link cards (one web request each, plus the Wayback Machine for pages
- * that are gone) are optional because an account with years of links makes them the slow part.
+ * a thread when its parent is on the timeline, and the link cards (one web request each, plus the Wayback Machine for
+ * pages that are gone) are optional because an account with years of links makes them the slow part.
  *
  * The archive stays where it is until the person deletes the job (an uploaded one included).
  *
@@ -219,7 +219,7 @@ final class X_Runner {
 	}
 
 	/**
-	 * Counts one entry that is not on the wall yet into the dry run's report.
+	 * Counts one entry that is not on the timeline yet into the dry run's report.
 	 *
 	 * @param array<string, mixed> $report     Report.
 	 * @param array<string, mixed> $entry      Queue entry.
@@ -326,7 +326,8 @@ final class X_Runner {
 			Common::note( $state, $ref, (string) $note );
 		}
 
-		// A reply to your own earlier post, which is on the wall, is a thread (a post with its parent), as on Bluesky.
+		// A reply to your own earlier post, which is on the timeline, is a thread (a post with its parent), as on
+		// Bluesky.
 		$self_parent = (string) ( $entry['self_parent'] ?? '' );
 		if ( '' !== $self_parent ) {
 			$parent = Wall::find( $network_key, $self_parent );

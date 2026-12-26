@@ -19,6 +19,7 @@ composer.lock
 vendor
 package.json
 package-lock.json
+webpack.config.js
 README.md
 CONTRIBUTING.md
 SECURITY.md

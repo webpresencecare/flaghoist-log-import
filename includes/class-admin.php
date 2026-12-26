@@ -1,8 +1,8 @@
 <?php
 /**
- * The Import screen: a submenu of Flaghoist Log's menu (the wall's post type), for site administrators. A React screen
- * (src/admin/import/) drives the plugin's REST routes (Rest): the form (DataForm), the dry run, the import in steps
- * with a progress bar, the report, and the list of imports (DataViews).
+ * The Import screen: a submenu of Flaghoist Log's menu (the timeline's post type), for site administrators. A React
+ * screen (src/admin/import/) drives the plugin's REST routes (Rest): the form (DataForm), the dry run, the import in
+ * steps with a progress bar, the report, and the list of imports (DataViews).
  *
  * @package Flaghoist\Log_Import
  */

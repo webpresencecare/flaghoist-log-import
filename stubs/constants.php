@@ -5,7 +5,7 @@
  * @package Flaghoist\Log_Import
  */
 
-define( 'FLAGHOIST_LOG_IMPORT_VERSION', '0.1.9' );
+define( 'FLAGHOIST_LOG_IMPORT_VERSION', '0.1.10' );
 define( 'FLAGHOIST_LOG_IMPORT_FILE', __DIR__ . '/../flaghoist-log-import.php' );
 define( 'FLAGHOIST_LOG_IMPORT_DIR', dirname( __DIR__ ) );
 define( 'WPINC', 'wp-includes' );

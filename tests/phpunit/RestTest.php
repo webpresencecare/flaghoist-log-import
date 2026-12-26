@@ -332,6 +332,7 @@ class RestTest extends Import_TestCase {
 		$response = $this->call( 'POST', '/jobs', $params, $upload( 'export.fake', UPLOAD_ERR_INI_SIZE ) );
 		$this->assertSame( 413, $response->get_status() );
 		$this->assertSame( 'flaghoist_log_import_too_large', $this->error_code( $response ) );
+		$this->assertStringContainsString( '(' . size_format( wp_max_upload_size() ) . ')', $response->get_data()['message'], 'The message gives the server\'s limit.' );
 
 		// Nothing given.
 		$response = $this->call( 'POST', '/jobs', $params );

@@ -2,7 +2,7 @@
 /**
  * Uninstall (called by uninstall.php): on every site, the plugin's job folders (working files: uploaded exports and
  * caches, which hold private data) and its transients go. Entries already imported stay: they belong to Flaghoist
- * Log's wall.
+ * Log's timeline.
  *
  * @package Flaghoist\Log_Import
  */
