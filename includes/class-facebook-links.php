@@ -21,6 +21,7 @@ namespace Flaghoist\Log_Import;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Exception;
 use WP_Error;
 use WP_Post;
 
@@ -687,12 +688,35 @@ final class Facebook_Links {
 	}
 
 	/**
+	 * The one time zone the files of a run were collected in: only when every file records one and they all record the
+	 * same. Rows show their day and minute in the browser's time zone, so a run that mixes zones, or holds a file that
+	 * does not say, cannot be read in one zone.
+	 *
+	 * @param array<int, string> $zones What read_file() gave for each file ('' for none).
+	 * @return DateTimeZone|null
+	 */
+	public static function common_zone( array $zones ): ?DateTimeZone {
+		$names = array_unique( $zones );
+		if ( 1 !== count( $names ) || '' === reset( $names ) ) {
+			return null;
+		}
+		try {
+			return new DateTimeZone( (string) reset( $names ) );
+		} catch ( Exception $e ) {
+			return null;
+		}
+	}
+
+	/**
 	 * Reads a collector file.
 	 *
 	 * @param string $path File (inside the folders an import may read).
+	 * @param string $zone Set to the time zone the file records (`timezone`: the browser's, in which the rows show their
+	 *                     day and minute), or to '' when it records none or something that is no time zone.
 	 * @return list<Row>|WP_Error
 	 */
-	public static function read_file( string $path ): array|WP_Error {
+	public static function read_file( string $path, string &$zone = '' ): array|WP_Error {
+		$zone = '';
 		$real = Sources::allowed_path( $path );
 		if ( is_wp_error( $real ) ) {
 			return $real;
@@ -700,6 +724,14 @@ final class Facebook_Links {
 		$data = self::decode_file( $real );
 		if ( is_wp_error( $data ) ) {
 			return $data;
+		}
+		$named = is_string( $data['timezone'] ?? null ) ? trim( $data['timezone'] ) : '';
+		if ( '' !== $named ) {
+			try {
+				$zone = ( new DateTimeZone( $named ) )->getName();
+			} catch ( Exception $e ) {
+				$zone = '';
+			}
 		}
 		$items = array();
 		foreach ( (array) $data['items'] as $item ) {

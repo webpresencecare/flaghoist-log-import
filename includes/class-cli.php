@@ -261,7 +261,8 @@ final class Cli {
 	 * : The files list comments (matched to reply entries).
 	 *
 	 * [--timezone=<zone>]
-	 * : The time zone of the times in the files; then times are trusted.
+	 * : The time zone the browser showed the times in; then times are trusted. Without it, the time zone the files
+	 * record is used (the site's when they record none, or not the same one).
 	 *
 	 * [--[no-]privacy]
 	 * : Make private the entries whose audience was not plain "Public" (default). --no-privacy changes no privacy.
@@ -282,16 +283,19 @@ final class Cli {
 	 */
 	public function facebook_links( array $args, array $assoc_args ): void {
 		$items = array();
+		$zones = array();
 		foreach ( $args as $file ) {
 			$path = Sources::allowed_path( $file );
 			if ( is_wp_error( $path ) ) {
 				WP_CLI::error( $path->get_error_message() );
 			}
-			$more = Facebook_Links::read_file( $path );
+			$recorded = '';
+			$more     = Facebook_Links::read_file( $path, $recorded );
 			if ( is_wp_error( $more ) ) {
 				WP_CLI::error( basename( $file ) . ': ' . $more->get_error_message() );
 			}
-			$items = array_merge( $items, $more );
+			$items   = array_merge( $items, $more );
+			$zones[] = $recorded;
 		}
 		$comments   = ! empty( $assoc_args['comments'] );
 		$account_id = (int) ( $assoc_args['account'] ?? 0 );
@@ -316,6 +320,17 @@ final class Cli {
 			} catch ( Exception $e ) {
 				/* translators: %s: time zone name. */
 				WP_CLI::error( sprintf( __( 'Unknown time zone: %s', 'flaghoist-log-import' ), $zone ) );
+			}
+		} else {
+			// The files say in which time zone their rows show the time. It is used, and checked as the site's own
+			// zone is (times count only when the surest matches agree with them): only --timezone is trusted outright.
+			$recorded = Facebook_Links::common_zone( $zones );
+			if ( null !== $recorded ) {
+				$options['timezone'] = $recorded;
+				/* translators: %s: time zone name, for example Europe/Paris. */
+				WP_CLI::log( sprintf( __( 'Time zone of the files: %s.', 'flaghoist-log-import' ), $recorded->getName() ) );
+			} else {
+				WP_CLI::warning( __( 'The files do not record one common time zone, so the site’s time zone is used. Give --timezone, or run the command once for the files of each time zone.', 'flaghoist-log-import' ) );
 			}
 		}
 		$result = Facebook_Links::match( $posts, $items, Facebook_Links::existing_urls( $comments ), $options );

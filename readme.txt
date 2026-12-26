@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: flaghoist-log
-Stable tag: 0.1.10
+Stable tag: 0.1.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ An import keeps its files (your export, and copies of the posts you answered wit
 Deleting the plugin deletes its import files on every site. The imported entries stay on the timeline: they are Flaghoist Log's.
 
 == Changelog ==
+
+= 0.1.11 =
+* WP-CLI, facebook-links: without --timezone the command now reads the rows in the time zone the collector files record (it used the site's), so on a site in another time zone than the browser's more posts are matched, and fewer entries that were not public stay unmatched. It says which time zone it used; when the files record none or different ones it uses the site's and says so.
 
 = 0.1.10 =
 * Facebook link collector (tools/facebook-link-collector.js): a row's text is no longer cut at 20,000 characters, so a very long Page post keeps its end.

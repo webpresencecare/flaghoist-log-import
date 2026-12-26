@@ -44,9 +44,10 @@ wp flaghoist-log-import facebook-links /path/to/fb-comments-2021.json --account=
 
 Read the numbers and the report, then run the same command again with `--apply`. Only EMPTY addresses are filled, an
 ambiguous match is never written, and an entry whose audience was not plain "Public" becomes private (Friends, Friends
-of friends, Custom, Only me, and any group, even a public one). This command does not read the time zone the
-files record: it takes the site's. When the browser's zone was another one, always add `--timezone=Europe/Paris` (the
-browser's zone); the report says whether the times were used.
+of friends, Custom, Only me, and any group, even a public one). The files record the browser's time zone
+(`timezone`), and the command uses it; when a file records none, or the files record different ones, it uses the
+site's and says so: then add `--timezone=Europe/Paris` (the browser's zone), or give the files of one zone at a time.
+The report says whether the times were used.
 
 | Option | What it does |
 |---|---|
@@ -55,7 +56,7 @@ browser's zone); the report says whether the times were used.
 | `--comments` | Fill the comments (log posts of kind reply) from files collected on the Comments page, instead of the posts. |
 | `--no-privacy` | Do not make entries private. |
 | `--unseen-private` | Also make private every published Facebook entry of that kind that appears in none of the files given (nothing says it was public). Use it only once ALL the files of that kind are given. Only the account's own imported entries are touched. |
-| `--timezone=<zone>` | The time zone the browser showed the times in. Without it, the site's time zone is used. |
+| `--timezone=<zone>` | The time zone the browser showed the times in, trusted as given. Without it: the zone the files record, or the site's when they record none or different ones. |
 | `--report=<file>` | Also write the full lists (matched, ambiguous, unmatched) as JSON. |
 
 An entry you made public in the audience review (Flaghoist, All log posts: the Audience filter and "Make public") is

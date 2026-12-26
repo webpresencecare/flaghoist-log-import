@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T06:14:52+01:00\n"
-"Project-Id-Version: Flaghoist Log Import - Social Media Exports 0.1.10\n"
+"POT-Creation-Date: 2026-12-26T09:14:51+01:00\n"
+"Project-Id-Version: Flaghoist Log Import - Social Media Exports 0.1.11\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/flaghoist-log-import/issues\n"
 "X-Domain: flaghoist-log-import\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -108,7 +108,7 @@ msgid "Flaghoist Log must be active: this importer writes through its archive AP
 msgstr ""
 
 #: includes/class-bluesky-runner.php:68
-#: includes/class-cli.php:302
+#: includes/class-cli.php:306
 #: includes/class-facebook-activity-runner.php:61
 #: includes/class-facebook-runner.php:51
 #: includes/class-friendica-runner.php:51
@@ -156,7 +156,7 @@ msgstr ""
 #: includes/class-bluesky-runner.php:227
 #: includes/class-bluesky-runner.php:330
 #: includes/class-cli.php:183
-#: includes/class-cli.php:407
+#: includes/class-cli.php:422
 #: includes/class-facebook-activity-runner.php:177
 #: includes/class-facebook-runner.php:139
 #: includes/class-fediverse-job.php:101
@@ -275,159 +275,169 @@ msgstr ""
 msgid "Job folders keep the uploaded exports and caches (private data) in the uploads folder: delete them once the import is checked."
 msgstr ""
 
-#: includes/class-cli.php:307
+#: includes/class-cli.php:311
 msgid "--unseen-private needs --account=<id>: only that account’s entries may be made private."
 msgstr ""
 
 #. translators: %s: time zone name.
-#: includes/class-cli.php:318
+#: includes/class-cli.php:322
 #: includes/class-facebook-activity-runner.php:79
 #, php-format
 msgid "Unknown time zone: %s"
 msgstr ""
 
+#. translators: %s: time zone name, for example Europe/Paris.
+#: includes/class-cli.php:331
+#, php-format
+msgid "Time zone of the files: %s."
+msgstr ""
+
+#: includes/class-cli.php:333
+msgid "The files do not record one common time zone, so the site’s time zone is used. Give --timezone, or run the command once for the files of each time zone."
+msgstr ""
+
 #. translators: 1: rows collected, 2: rows without an address, 3: timeline entries considered.
-#: includes/class-cli.php:325
+#: includes/class-cli.php:340
 #, php-format
 msgid "Collected: %1$d items (%2$d without a usable post address). Timeline: %3$d Facebook entries with text and no address."
 msgstr ""
 
 #. translators: 1: matched, 2: ambiguous, 3: not found.
-#: includes/class-cli.php:334
+#: includes/class-cli.php:349
 #, php-format
 msgid "Matched: %1$d. Ambiguous (left alone): %2$d. Not found in the files: %3$d."
 msgstr ""
 
-#: includes/class-cli.php:341
+#: includes/class-cli.php:356
 msgid "Times: used, with the time zone you gave."
 msgstr ""
 
-#: includes/class-cli.php:343
+#: includes/class-cli.php:358
 msgid "Times: not enough rows with a time to check them, so they were not used."
 msgstr ""
 
 #. translators: 1: percentage, 2: "used" or "not used" explanation.
-#: includes/class-cli.php:348
+#: includes/class-cli.php:363
 #, php-format
 msgid "Times: the minutes agree with the timeline in %1$d%% of the surest matches (%2$s)."
 msgstr ""
 
-#: includes/class-cli.php:350
+#: includes/class-cli.php:365
 msgid "used"
 msgstr ""
 
-#: includes/class-cli.php:350
+#: includes/class-cli.php:365
 msgid "NOT used: is --timezone right?"
 msgstr ""
 
 #. translators: 1: entries to make private, 2: already private, 3: staying public.
-#: includes/class-cli.php:360
+#: includes/class-cli.php:375
 #, php-format
 msgid "Privacy: %1$d entries would become private (%2$d already are, %3$d stay public)."
 msgstr ""
 
 #. translators: %d: number of entries.
-#: includes/class-cli.php:369
+#: includes/class-cli.php:384
 #, php-format
 msgid "Never seen in these files: %d published entries would become private as well."
 msgstr ""
 
-#: includes/class-cli.php:380
+#: includes/class-cli.php:395
 msgid "The report could not be written."
 msgstr ""
 
 #. translators: %s: file path.
-#: includes/class-cli.php:383
+#: includes/class-cli.php:398
 #, php-format
 msgid "Report written to %s"
 msgstr ""
 
-#: includes/class-cli.php:386
+#: includes/class-cli.php:401
 msgid "Dry run: nothing was changed. Add --apply to write the matched addresses and the privacy changes."
 msgstr ""
 
 #. translators: 1: addresses written, 2: entries made private.
-#: includes/class-cli.php:395
+#: includes/class-cli.php:410
 #, php-format
 msgid "Wrote %1$d addresses and made %2$d entries private."
 msgstr ""
 
-#: includes/class-cli.php:410
+#: includes/class-cli.php:425
 msgid "A step of this import is running (on the Import screen?). Stop it there first."
 msgstr ""
 
 #. translators: 1: done, 2: total, 3: imported, 4: already there, 5: skipped, 6: failed.
-#: includes/class-cli.php:442
+#: includes/class-cli.php:457
 #, php-format
 msgid "%1$d / %2$d  (imported %3$d, already there %4$d, skipped %5$d, failed %6$d)"
 msgstr ""
 
 #. translators: 1: number of posts, 2: first date, 3: last date.
-#: includes/class-cli.php:478
+#: includes/class-cli.php:493
 #, php-format
 msgid "In the file: %1$d posts and reposts, %2$s to %3$s."
 msgstr ""
 
 #. translators: %d: number of posts.
-#: includes/class-cli.php:480
+#: includes/class-cli.php:495
 #, php-format
 msgid "Already on the timeline (will be skipped): %d."
 msgstr ""
 
 #. translators: 1: kind (post, reply...), 2: number.
-#: includes/class-cli.php:483
+#: includes/class-cli.php:498
 #, php-format
 msgid "  to import, %1$s: %2$d"
 msgstr ""
 
 #. translators: 1: pictures, 2: picture files, 3: link cards, 4: originals to look up, 5: web requests.
-#: includes/class-cli.php:488
+#: includes/class-cli.php:503
 #, php-format
 msgid "Pictures: %1$d (%2$d files); link cards: %3$d; originals to look up: %4$d; about %5$d web requests."
 msgstr ""
 
 #. translators: 1: number of pages, 2: minutes.
-#: includes/class-cli.php:498
+#: includes/class-cli.php:513
 #, php-format
 msgid "LinkedIn public pages to read: about %1$d (spaced out: roughly %2$d minutes)."
 msgstr ""
 
 #. translators: %d: number of records.
-#: includes/class-cli.php:502
+#: includes/class-cli.php:517
 #, php-format
 msgid "%d record(s) will not be imported (no believable date, nothing to keep, or not readable): each is listed with its reason at the end."
 msgstr ""
 
 #. translators: %s: note.
-#: includes/class-cli.php:506
+#: includes/class-cli.php:521
 #, php-format
 msgid "  note: %s"
 msgstr ""
 
 #. translators: 1: what the note is about, 2: note.
-#: includes/class-cli.php:522
+#: includes/class-cli.php:537
 #, php-format
 msgid "note %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: imported, 2: already on the timeline, 3: skipped, 4: failed, 5: pictures.
-#: includes/class-cli.php:527
+#: includes/class-cli.php:542
 #, php-format
 msgid "Imported %1$d, already on the timeline %2$d, skipped %3$d, failed %4$d, pictures %5$d."
 msgstr ""
 
 #. translators: 1: entries whose text was updated, 2: entries left alone.
-#: includes/class-cli.php:536
+#: includes/class-cli.php:551
 #, php-format
 msgid "Text updated %1$d, left alone (edited by hand?) %2$d."
 msgstr ""
 
-#: includes/class-cli.php:538
+#: includes/class-cli.php:553
 msgid "The job’s files (the export and caches, private data) stay in the uploads folder until you delete the job."
 msgstr ""
 
 #. translators: 1: report line, 2: status.
-#: includes/class-cli.php:543
+#: includes/class-cli.php:558
 #, php-format
 msgid "%1$s Status: %2$s."
 msgstr ""
@@ -552,23 +562,23 @@ msgstr ""
 msgid "Its text could not be updated: %s"
 msgstr ""
 
-#: includes/class-facebook-links.php:374
+#: includes/class-facebook-links.php:375
 msgid "its only candidate address went to another log post"
 msgstr ""
 
-#: includes/class-facebook-links.php:389
+#: includes/class-facebook-links.php:390
 msgid "several collected posts start the same way and no time tells them apart"
 msgstr ""
 
-#: includes/class-facebook-links.php:393
+#: includes/class-facebook-links.php:394
 msgid "several rows fit this minute"
 msgstr ""
 
-#: includes/class-facebook-links.php:397
+#: includes/class-facebook-links.php:398
 msgid "another log post starts the same way and no time tells them apart"
 msgstr ""
 
-#: includes/class-facebook-links.php:679
+#: includes/class-facebook-links.php:680
 msgid "That is not a file made by the link collector (no \"items\" list)."
 msgstr ""
 

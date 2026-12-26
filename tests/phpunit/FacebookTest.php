@@ -718,4 +718,156 @@ class FacebookTest extends Import_TestCase {
 
 		$this->assertWPError( Facebook_Links::read_file( '/etc/hostname' ) );
 	}
+
+	public function test_a_collector_file_gives_the_time_zone_it_records(): void {
+		$zone = 'unset';
+		Facebook_Links::read_file( $this->fixture( 'facebook/activity-page.json' ), $zone );
+		$this->assertSame( 'Europe/Paris', $zone );
+
+		$base = trailingslashit( wp_upload_dir()['basedir'] );
+		foreach (
+			array(
+				'none'  => array( '{"items":[]}', '' ),
+				'wrong' => array( '{"timezone":"Mars/Phobos","items":[]}', '' ),
+				'other' => array( '{"timezone":" America/Toronto ","items":[]}', 'America/Toronto' ),
+				'list'  => array( '{"timezone":["Europe/Paris"],"items":[]}', '' ),
+			) as $name => $case
+		) {
+			$path          = $base . 'facebook-test-zone-' . $name . '.json';
+			$this->files[] = $path;
+			file_put_contents( $path, $case[0] );
+			$zone = 'unset';
+			$this->assertSame( array(), Facebook_Links::read_file( $path, $zone ) );
+			$this->assertSame( $case[1], $zone, $name );
+		}
+		$zone = 'unset';
+		$this->assertWPError( Facebook_Links::read_file( '/etc/hostname', $zone ) );
+		$this->assertSame( '', $zone, 'A file that is not read gives no time zone.' );
+	}
+
+	public function test_files_share_a_time_zone_only_when_all_record_the_same(): void {
+		$zone = Facebook_Links::common_zone( array( 'Europe/Paris', 'Europe/Paris' ) );
+		$this->assertInstanceOf( DateTimeZone::class, $zone );
+		$this->assertSame( 'Europe/Paris', $zone->getName() );
+		$this->assertNull( Facebook_Links::common_zone( array( 'Europe/Paris', 'America/Toronto' ) ), 'Two zones: no single one.' );
+		$this->assertNull( Facebook_Links::common_zone( array( 'Europe/Paris', '' ) ), 'A file that does not say: no single one.' );
+		$this->assertNull( Facebook_Links::common_zone( array( '' ) ) );
+		$this->assertNull( Facebook_Links::common_zone( array() ) );
+		$this->assertNull( Facebook_Links::common_zone( array( 'Mars/Phobos' ) ) );
+	}
+
+	/**
+	 * The site is on UTC, the rows were collected by a browser in Paris (one hour later in March). Read in the site's
+	 * zone the minutes of the surest matches disagree, so times are not used and a short post finds no row; read in the
+	 * zone the files record they agree, and the short post is found by its minute.
+	 */
+	public function test_rows_are_read_in_the_time_zone_their_files_record(): void {
+		update_option( 'timezone_string', 'UTC' );
+		$words = array( 'harbor', 'lantern', 'meadow', 'orchard', 'pebble', 'quarry', 'ribbon', 'saddle', 'thimble', 'umbrella', 'violin', 'walnut', 'anchor', 'basket', 'candle', 'dolphin', 'ember', 'feather', 'garden', 'hammock', 'island', 'juniper' );
+		$posts = array();
+		$items = array();
+		foreach ( $words as $index => $word ) {
+			$id      = $index + 1;
+			$minute  = 10 + $index;
+			$text    = "A long enough sentence about the $word that no other post repeats, number $id of the set";
+			$posts[] = array(
+				'id'   => $id,
+				'text' => $text,
+				'time' => (int) strtotime( "2024-03-15 08:$minute:00 UTC" ),
+			);
+			$items[] = array(
+				'url'  => "https://www.facebook.com/jane.example/posts/pfbid1$id",
+				'text' => "Jane Example updated her status. $text Public 09:$minute View",
+				'day'  => '2024-03-15',
+			);
+		}
+		$short   = count( $words ) + 1;
+		$posts[] = array(
+			'id'   => $short,
+			'text' => 'Yes!',
+			'time' => (int) strtotime( '2024-03-18 09:30:00 UTC' ),
+		);
+		$items[] = array(
+			'url'  => 'https://www.facebook.com/jane.example/posts/pfbid1short',
+			'text' => 'Jane Example updated her status. Yes! Friends 10:30 View',
+			'day'  => '2024-03-18',
+		);
+
+		$site = Facebook_Links::match( $posts, $items );
+		$this->assertFalse( $site['time_used'], 'In the site\'s zone the minutes disagree.' );
+		$this->assertContains( $short, $site['unmatched'], 'The short post has nothing to go by.' );
+
+		$recorded = Facebook_Links::common_zone( array( 'Europe/Paris', 'Europe/Paris' ) );
+		$files    = Facebook_Links::match( $posts, $items, array(), array( 'timezone' => $recorded ) );
+		$this->assertTrue( $files['time_used'], 'Not trusted outright: the surest matches agree with the times.' );
+		$this->assertEqualsWithDelta( 1.0, $files['time_agreement'], 0.0001 );
+		$this->assertSame( 'https://www.facebook.com/jane.example/posts/pfbid1short', $files['matched'][ $short ] );
+	}
+
+	/**
+	 * The command itself: without --timezone it takes the zone its files record, and says so.
+	 */
+	public function test_the_facebook_links_command_reads_the_time_zone_of_its_files(): void {
+		if ( ! class_exists( 'WP_CLI', false ) ) {
+			require_once __DIR__ . '/includes/class-wp-cli.php';
+		}
+		update_option( 'timezone_string', 'UTC' );
+		$words = array( 'harbor', 'lantern', 'meadow', 'orchard', 'pebble', 'quarry', 'ribbon', 'saddle', 'thimble', 'umbrella', 'violin', 'walnut', 'anchor', 'basket', 'candle', 'dolphin', 'ember', 'feather', 'garden', 'hammock', 'island', 'juniper' );
+		$rows  = array();
+		foreach ( $words as $index => $word ) {
+			$minute = 10 + $index;
+			$text   = "A long enough sentence about the $word that no other post repeats, number $index of the set";
+			$this->wall_entry( $text, "2024-03-15T08:$minute:00Z" );
+			$rows[] = array(
+				'url'  => "https://www.facebook.com/jane.example/posts/pfbid2$index",
+				'text' => "Jane Example updated her status. $text Public 09:$minute View",
+				'day'  => '2024-03-15',
+			);
+		}
+		$base          = trailingslashit( wp_upload_dir()['basedir'] );
+		$paris         = $base . 'facebook-test-cli-paris.json';
+		$silent        = $base . 'facebook-test-cli-silent.json';
+		$this->files[] = $paris;
+		$this->files[] = $silent;
+		file_put_contents(
+			$paris,
+			(string) wp_json_encode(
+				array(
+					'timezone' => 'Europe/Paris',
+					'items'    => $rows,
+				)
+			)
+		);
+		file_put_contents( $silent, '{"items":[]}' );
+		$command = new Flaghoist\Log_Import\Cli();
+		$account = array( 'account' => (string) $this->account_id() );
+
+		WP_CLI::$lines = array();
+		$command->facebook_links( array( $paris ), $account );
+		$printed = implode( "\n", WP_CLI::$lines );
+		$this->assertStringContainsString( 'Time zone of the files: Europe/Paris.', $printed );
+		$this->assertStringContainsString( '100%', $printed, 'Read in Paris time, the minutes agree with the timeline.' );
+		$this->assertStringNotContainsString( 'NOT used', $printed );
+
+		// A file that records none beside it: the site's zone, and the command says so.
+		WP_CLI::$lines = array();
+		$command->facebook_links( array( $paris, $silent ), $account );
+		$printed = implode( "\n", WP_CLI::$lines );
+		$this->assertStringContainsString( 'do not record one common time zone', $printed );
+		$this->assertStringNotContainsString( 'Time zone of the files', $printed );
+		$this->assertStringContainsString( 'NOT used', $printed, 'In the site\'s zone the minutes disagree.' );
+
+		// Only a file that records none: the same warning (nothing says in which zone its rows show the time).
+		WP_CLI::$lines = array();
+		$command->facebook_links( array( $silent ), $account );
+		$this->assertStringContainsString( 'do not record one common time zone', implode( "\n", WP_CLI::$lines ) );
+
+		// --timezone decides, whatever the files record.
+		WP_CLI::$lines = array();
+		$command->facebook_links( array( $paris, $silent ), $account + array( 'timezone' => 'Europe/Paris' ) );
+		$printed = implode( "\n", WP_CLI::$lines );
+		$this->assertStringContainsString( 'with the time zone you gave', $printed );
+		$this->assertStringNotContainsString( 'Time zone of the files', $printed );
+		$this->assertStringNotContainsString( 'do not record', $printed );
+	}
 }
