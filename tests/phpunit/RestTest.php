@@ -342,6 +342,29 @@ class RestTest extends Import_TestCase {
 		$this->assertSame( $before, $this->folders(), 'No folder is made for a refused upload.' );
 	}
 
+	public function test_the_parts_of_an_account_label_are_texts_of_their_own_for_translators(): void {
+		$account = array(
+			'label'         => 'Me',
+			'network_label' => 'Fediverse',
+			'handle'        => '@me@social.example',
+			'retired'       => true,
+		);
+		$this->assertSame( 'Fediverse: Me (@me@social.example) (retired)', Rest::account_label( $account ) );
+
+		// The same two English texts mean other things elsewhere: each meaning has its context.
+		$formats = array(
+			'network and account' => array( '%1$s: %2$s', '%2$s on %1$s' ),
+			'account and handle'  => array( '%1$s (%2$s)', '%1$s [%2$s]' ),
+		);
+		add_filter(
+			'gettext_with_context_flaghoist-log-import',
+			static fn ( string $translation, string $text, string $context ): string => isset( $formats[ $context ] ) && $formats[ $context ][0] === $text ? $formats[ $context ][1] : $translation,
+			10,
+			3
+		);
+		$this->assertSame( 'Me on Fediverse [@me@social.example] (retired)', Rest::account_label( $account ) );
+	}
+
 	public function test_the_list_and_a_job_with_its_report(): void {
 		[ $id ] = $this->prepared();
 

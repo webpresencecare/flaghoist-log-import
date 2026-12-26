@@ -15,7 +15,7 @@ import {
 } from '@wordpress/components';
 import { DataForm, useFormValidity } from '@wordpress/dataviews/wp';
 import { useId, useMemo, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 
 import { API, CONFIG, formatBytes } from './common';
 
@@ -72,13 +72,20 @@ function FileEdit( { data, field, onChange, source } ) {
 						} )
 					}
 				>
-					{ __( 'Choose a file', 'flaghoist-log-import' ) }
+					{
+						/* translators: Button that opens the browser's file window, to choose the file to import. */
+						__( 'Choose a file', 'flaghoist-log-import' )
+					}
 				</FormFileUpload>
 				<span id={ `${ id }-chosen` } aria-live="polite">
 					{ data.file
 						? sprintf(
 								/* translators: 1: file name, 2: its size, such as 3 MB. */
-								__( '%1$s (%2$s)', 'flaghoist-log-import' ),
+								_x(
+									'%1$s (%2$s)',
+									'file and size',
+									'flaghoist-log-import'
+								),
 								data.file.name,
 								formatBytes( data.file.size )
 							)

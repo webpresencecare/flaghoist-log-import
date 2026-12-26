@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:53:25+01:00\n"
-"Project-Id-Version: Flaghoist Log Import - Social Media Exports 0.1.12\n"
+"POT-Creation-Date: 2026-12-26T13:32:39+01:00\n"
+"Project-Id-Version: Flaghoist Log Import - Social Media Exports 0.1.13\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/flaghoist-log-import/issues\n"
 "X-Domain: flaghoist-log-import\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -49,7 +49,7 @@ msgstr ""
 
 #: includes/class-admin.php:138
 #: includes/class-admin.php:151
-#: build/admin/import.js:257
+#: build/admin/import.js:258
 msgid "Import"
 msgstr ""
 
@@ -1258,20 +1258,16 @@ msgid "Whether the export was uploaded (and is deleted with the import)."
 msgstr ""
 
 #. translators: 1: network name, 2: account name.
-#. translators: 1: a kind of post, such as Replies; 2: how many.
 #: includes/class-rest.php:405
-#: build/admin/import.js:243
-#, js-format,php-format
+#, php-format
+msgctxt "network and account"
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: account name, 2: its handle (@name).
-#. translators: 1: file name, 2: its size, such as 3 MB.
-#. translators: 1: list title, 2: how many entries.
 #: includes/class-rest.php:410
-#: build/admin/import.js:237
-#: build/admin/import.js:255
-#, js-format,php-format
+#, php-format
+msgctxt "account and handle"
 msgid "%1$s (%2$s)"
 msgstr ""
 
@@ -1581,470 +1577,491 @@ msgstr ""
 msgid "Delete each import once you have checked what it brought onto the timeline. The log posts stay."
 msgstr ""
 
-#. translators: %d: Number of fields that need attention
-#: build/admin/import.js:236
+#. translators: Button that opens the browser's file window, to choose the file to import.
+#: build/admin/import.js:237
 msgid "Choose a file"
 msgstr ""
 
-#: build/admin/import.js:237
-msgid "No file chosen."
-msgstr ""
-
-#. translators: %s: the server's upload limit, such as 64 MB.
+#. translators: 1: file name, 2: its size, such as 3 MB.
 #: build/admin/import.js:238
 #, js-format
-msgid "That file is larger than this server accepts (%s): copy it to the server and give its path instead, or use the command line."
+msgctxt "file and size"
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: build/admin/import.js:238
+msgid "No file chosen."
 msgstr ""
 
 #. translators: %s: the server's upload limit, such as 64 MB.
 #: build/admin/import.js:239
 #, js-format
-msgid "That file is larger than this server accepts (%s): use the command line."
+msgid "That file is larger than this server accepts (%s): copy it to the server and give its path instead, or use the command line."
 msgstr ""
 
 #. translators: %s: the server's upload limit, such as 64 MB.
 #: build/admin/import.js:240
 #, js-format
+msgid "That file is larger than this server accepts (%s): use the command line."
+msgstr ""
+
+#. translators: %s: the server's upload limit, such as 64 MB.
+#: build/admin/import.js:241
+#, js-format
 msgid "Up to %s on this server."
 msgstr ""
 
-#: build/admin/import.js:240
+#: build/admin/import.js:241
 msgid "Import onto"
 msgstr ""
 
-#: build/admin/import.js:240
+#: build/admin/import.js:241
 msgid "The account the posts belong to. Only the accounts whose network suits an export are listed; retired accounts are fine."
 msgstr ""
 
-#: build/admin/import.js:240
+#: build/admin/import.js:241
 msgid "Import from"
 msgstr ""
 
 #. translators: 1: what the source imports, 2: which file to give.
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 #, js-format
 msgid "What it imports: %1$s. The file: %2$s."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Choose the account first: the sources its network takes are listed."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "The export"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Upload it from this computer"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "It is already on this server (for an archive too large to upload)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Export file"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Path on this server"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "A folder, a .zip or a file, inside the folder that holds WordPress’s folder, or inside the uploads folder. Nothing given by its path is ever deleted by the importer."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Include the posts I reposted or boosted (each shows the original post)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Build a link card for the address each post shared (one web request each, and the Wayback Machine for pages that are gone: the slow part)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Read LinkedIn’s public pages (copies of the posts I answered or reposted, my own posts’ pictures, the real addresses behind lnkd.in links); without it, only the export’s data"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Time zone of the browser that collected the file"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Used only when the file does not record one."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "The site’s time zone"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Only what was posted before"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Optional. For example, to copy a renamed Page’s old posts onto an account kept under its old name."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Page name"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Optional: the Page’s name as the file writes it, when it cannot be read from the file."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Update the text of entries already on the timeline (when this file has the full texts that an earlier file had cut); an entry edited by hand is left alone"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Also import my direct messages (posts only the people they mention could see), as private entries"
 msgstr ""
 
-#: build/admin/import.js:241
-#: build/admin/import.js:259
+#: build/admin/import.js:242
+#: build/admin/import.js:260
 msgid "New import"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Brings the posts you made on a platform onto the timeline, from the export file the platform gives you. Nothing is imported until you have read what it would do, and nothing is ever imported twice."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Reading the file… A large export takes a while."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Read the file and show what it would do"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Networks and accounts"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "First add the account the posts belong to, in Flaghoist Log’s Networks and accounts: on a network whose protocol matches the export, or, for X / Twitter, on a network whose protocol is “Other”. An account you no longer use can be added as retired."
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Posts"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Posts continuing a thread of your own"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Replies to other people (with the post you replied to)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Quotes (with the post you quoted)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Reposts (with the original post)"
 msgstr ""
 
-#: build/admin/import.js:241
+#: build/admin/import.js:242
 msgid "Reactions to other people’s posts and comments"
 msgstr ""
 
 #. translators: %s: a number of posts.
-#: build/admin/import.js:242
+#: build/admin/import.js:243
 #, js-format
 msgid "Already on the timeline, so left as they are: %s"
 msgstr ""
 
-#. translators: %s: a number of posts.
+#. translators: 1: a kind of post, such as Replies; 2: how many.
 #: build/admin/import.js:244
+#, js-format
+msgctxt "kind of post and number of posts"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: a number of posts.
+#: build/admin/import.js:245
 #, js-format
 msgid "Posts with pictures: %s"
 msgstr ""
 
 #. translators: %s: a number of files.
-#: build/admin/import.js:245
+#: build/admin/import.js:246
 #, js-format
 msgid "Picture files to copy: %s"
 msgstr ""
 
 #. translators: %s: a number of link cards.
-#: build/admin/import.js:246
+#: build/admin/import.js:247
 #, js-format
 msgid "Link cards to build (one web request each, the slow part): %s"
 msgstr ""
 
 #. translators: %s: a number of posts.
-#: build/admin/import.js:247
+#: build/admin/import.js:248
 #, js-format
 msgid "Other people’s posts to look up on their servers (public, read only): %s"
 msgstr ""
 
 #. translators: %s: a number of web requests.
-#: build/admin/import.js:248
+#: build/admin/import.js:249
 #, js-format
 msgid "Web requests in all: about %s"
 msgstr ""
 
 #. translators: %s: the account handle the export belongs to, such as @name.bsky.social.
-#: build/admin/import.js:249
+#: build/admin/import.js:250
 #, js-format
 msgid "Export of %s"
 msgstr ""
 
 #. translators: 1: number of posts, 2: first day, 3: last day.
-#: build/admin/import.js:250
+#: build/admin/import.js:251
 #, js-format
 msgid "The file has %1$s posts, from %2$s to %3$s."
 msgstr ""
 
 #. translators: 1: number of LinkedIn pages, 2: minutes.
-#: build/admin/import.js:251
+#: build/admin/import.js:252
 #, js-format
 msgid "It will read about %1$s public LinkedIn pages, spaced out: roughly %2$s minutes."
 msgstr ""
 
-#: build/admin/import.js:251
+#: build/admin/import.js:252
 msgid "Nothing has been imported yet. The import can be stopped and continued at any time."
 msgstr ""
 
-#: build/admin/import.js:251
+#: build/admin/import.js:252
 msgid "Nothing to import: everything in this file is already on the timeline."
 msgstr ""
 
 #. translators: %s: number of records.
-#: build/admin/import.js:252
+#: build/admin/import.js:253
 #, js-format
 msgid "%s record cannot be imported (no believable date, nothing to keep, or not readable): it will be listed in the report with its reason."
 msgid_plural "%s records cannot be imported (no believable date, nothing to keep, or not readable): each will be listed in the report with its reason."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/import.js:252
+#: build/admin/import.js:253
 msgid "Notes"
 msgstr ""
 
 #. translators: 1: imported, 2: already on the timeline, 3: skipped, 4: failed, 5: pictures (numbers).
-#: build/admin/import.js:253
+#: build/admin/import.js:254
 #, js-format
 msgid "Imported %1$s · already on the timeline %2$s · skipped %3$s · failed %4$s · pictures %5$s"
 msgstr ""
 
 #. translators: 1: entries whose text was updated, 2: entries left alone (numbers).
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 #, js-format
 msgid "Text updated %1$s · left alone (edited by hand?) %2$s"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "Post"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "Outcome"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "Failed"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "Skipped"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "What happened"
 msgstr ""
 
-#: build/admin/import.js:254
+#: build/admin/import.js:255
 msgid "Remark"
 msgstr ""
 
-#: build/admin/import.js:255
+#. translators: 1: list title, 2: how many entries.
+#: build/admin/import.js:256
+#, js-format
+msgctxt "list title and number of entries"
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: build/admin/import.js:256
 msgid "Search this list"
 msgstr ""
 
-#: build/admin/import.js:255
+#: build/admin/import.js:256
 msgid "Importing…"
 msgstr ""
 
-#: build/admin/import.js:255
+#: build/admin/import.js:256
 msgid "Paused: the service asked to slow down. It starts again by itself."
 msgstr ""
 
 #. translators: %s: why the step failed.
-#: build/admin/import.js:256
+#: build/admin/import.js:257
 #, js-format
 msgid "The import stopped: %s It keeps its place: continue it later."
 msgstr ""
 
 #. translators: 1: source name, 2: account name.
-#: build/admin/import.js:257
+#: build/admin/import.js:258
 #, js-format
 msgid "%1$s onto %2$s"
 msgstr ""
 
 #. translators: %s: a time of day.
-#: build/admin/import.js:258
+#: build/admin/import.js:259
 #, js-format
 msgid "Paused until %s: the service asked to slow down. It starts again by itself."
 msgstr ""
 
-#: build/admin/import.js:258
+#: build/admin/import.js:259
 msgid "Importing… You can leave this page: the import keeps its place, and Resume continues it."
 msgstr ""
 
 #. translators: %s: a time of day.
-#: build/admin/import.js:259
+#: build/admin/import.js:260
 #, js-format
 msgid "Paused until %s. Continue starts it again once that time has passed."
 msgstr ""
 
-#: build/admin/import.js:259
+#: build/admin/import.js:260
 msgid "Stopped. Continue picks it up where it left off."
 msgstr ""
 
-#: build/admin/import.js:259
+#: build/admin/import.js:260
 msgid "Import these posts"
 msgstr ""
 
-#: build/admin/import.js:259
 #: build/admin/import.js:260
-#: build/admin/import.js:262
+#: build/admin/import.js:261
+#: build/admin/import.js:263
 msgid "Cancel import"
 msgstr ""
 
 #. translators: 1: posts gone through, 2: posts in all (numbers).
-#: build/admin/import.js:260
+#: build/admin/import.js:261
 #, js-format
 msgid "%1$s of %2$s posts gone through"
 msgstr ""
 
-#: build/admin/import.js:260
+#: build/admin/import.js:261
 msgid "Stop"
 msgstr ""
 
-#: build/admin/import.js:260
+#: build/admin/import.js:261
 msgid "Continue"
 msgstr ""
 
-#: build/admin/import.js:260
-#: build/admin/import.js:262
+#: build/admin/import.js:261
+#: build/admin/import.js:263
 msgid "Cancel this import?"
 msgstr ""
 
-#: build/admin/import.js:260
-#: build/admin/import.js:262
+#: build/admin/import.js:261
+#: build/admin/import.js:263
 msgid "It stops for good, and the pictures it copied that nothing uses are removed. What it imported stays on the timeline; its files stay until you delete it."
 msgstr ""
 
 #. translators: %s: number of pictures removed.
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 #, js-format
 msgid "Import cancelled. Pictures it copied that nothing uses were removed: %s. What it imported stays on the timeline."
 msgstr ""
 
-#: build/admin/import.js:261
 #: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Delete this import?"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Its files are deleted: the export you uploaded (a file given by its path on the server stays) and its working files, with its report. The posts it imported stay on the timeline."
 msgstr ""
 
-#: build/admin/import.js:261
 #: build/admin/import.js:262
 #: build/admin/import.js:263
+#: build/admin/import.js:264
 msgid "Delete"
 msgstr ""
 
-#: build/admin/import.js:261
-#: build/admin/import.js:263
+#: build/admin/import.js:262
+#: build/admin/import.js:264
 msgid "Import deleted, with its files. Its log posts stay."
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Not imported"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Imported, with a remark"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Review the log posts"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "View the timeline"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Delete this import"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "From"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Onto"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Status"
 msgstr ""
 
-#: build/admin/import.js:261
+#: build/admin/import.js:262
 msgid "Progress"
 msgstr ""
 
 #. translators: 1: posts gone through, 2: posts in all (numbers).
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 #, js-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Imported"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Prepared"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Files"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Resume"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "View report"
 msgstr ""
 
-#: build/admin/import.js:262
+#: build/admin/import.js:263
 msgid "Import cancelled. What it imported stays on the timeline."
 msgstr ""
 
 #. translators: %s: number of posts imported.
-#: build/admin/import.js:263
+#: build/admin/import.js:264
 #, js-format
 msgid "Its files are deleted: the export you uploaded (a file given by its path on the server stays) and its working files, with its report. The %s posts it imported stay on the timeline."
 msgstr ""
 
-#: build/admin/import.js:263
+#: build/admin/import.js:264
 msgid "Imports"
 msgstr ""
 
-#: build/admin/import.js:263
+#: build/admin/import.js:264
 msgid "No import yet."
 msgstr ""
 
-#: build/admin/import.js:263
+#: build/admin/import.js:264
 msgid "Stop the import under way first."
 msgstr ""

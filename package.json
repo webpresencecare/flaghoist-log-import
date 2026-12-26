@@ -1,6 +1,6 @@
 {
   "name": "flaghoist-log-import",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "private": true,
   "description": "Flaghoist Log Import: the Import screen.",
   "license": "GPL-2.0-or-later",

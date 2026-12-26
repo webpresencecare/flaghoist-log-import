@@ -3,7 +3,7 @@
  * Plugin Name:       Flaghoist Log Import - Social Media Exports
  * Plugin URI:        https://www.webpresencecare.com/plugins
  * Description:       Brings the posts you already made on social networks onto your Flaghoist Log timeline, from the export files the platforms give you.
- * Version:           0.1.12
+ * Version:           0.1.13
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Requires Plugins:  flaghoist-log
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FLAGHOIST_LOG_IMPORT_VERSION', '0.1.12' );
+define( 'FLAGHOIST_LOG_IMPORT_VERSION', '0.1.13' );
 define( 'FLAGHOIST_LOG_IMPORT_FILE', __FILE__ );
 define( 'FLAGHOIST_LOG_IMPORT_DIR', __DIR__ );
 

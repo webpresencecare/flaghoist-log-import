@@ -402,12 +402,12 @@ final class Rest {
 		$network = (string) ( $account['network_label'] ?? '' );
 		if ( '' !== $network ) {
 			/* translators: 1: network name, 2: account name. */
-			$label = sprintf( __( '%1$s: %2$s', 'flaghoist-log-import' ), $network, $label );
+			$label = sprintf( _x( '%1$s: %2$s', 'network and account', 'flaghoist-log-import' ), $network, $label );
 		}
 		$handle = ltrim( trim( (string) ( $account['handle'] ?? '' ) ), '@' );
 		if ( '' !== $handle && ! preg_match( '/[\s\/]/', $handle ) ) {
 			/* translators: 1: account name, 2: its handle (@name). */
-			$label = sprintf( __( '%1$s (%2$s)', 'flaghoist-log-import' ), $label, '@' . $handle );
+			$label = sprintf( _x( '%1$s (%2$s)', 'account and handle', 'flaghoist-log-import' ), $label, '@' . $handle );
 		}
 		if ( ! empty( $account['retired'] ) ) {
 			/* translators: %s: account name. */

@@ -6,7 +6,7 @@ import { Notice } from '@wordpress/components';
 import { DataViews, filterSortAndPaginate } from '@wordpress/dataviews/wp';
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useMemo, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 
 import { formatNumber } from './common';
 
@@ -73,7 +73,11 @@ export function DryRunReport( { report } ) {
 			( n ) =>
 				sprintf(
 					/* translators: 1: a kind of post, such as Replies; 2: how many. */
-					__( '%1$s: %2$s', 'flaghoist-log-import' ),
+					_x(
+						'%1$s: %2$s',
+						'kind of post and number of posts',
+						'flaghoist-log-import'
+					),
 					kinds[ kind ] || kind,
 					n
 				),
@@ -341,7 +345,11 @@ export function EntryList( { title, entries, withKind = false } ) {
 			<h3 className="flaghoist-log-import-subtitle">
 				{ sprintf(
 					/* translators: 1: list title, 2: how many entries. */
-					__( '%1$s (%2$s)', 'flaghoist-log-import' ),
+					_x(
+						'%1$s (%2$s)',
+						'list title and number of entries',
+						'flaghoist-log-import'
+					),
 					title,
 					formatNumber( entries.length )
 				) }

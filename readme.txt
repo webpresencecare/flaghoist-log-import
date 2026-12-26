@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: flaghoist-log
-Stable tag: 0.1.12
+Stable tag: 0.1.13
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ An import keeps its files (your export, and copies of the posts you answered wit
 Deleting the plugin deletes its import files on every site. The imported entries stay on the timeline: they are Flaghoist Log's.
 
 == Changelog ==
+
+= 0.1.13 =
+* Translations: texts that were one entry with two meanings are now separate entries for translators, and every hint for translators describes its own text. No change in behavior.
 
 = 0.1.12 =
 * French translation (fr_FR): every text of the plugin, in the release zip. No change in behavior.
