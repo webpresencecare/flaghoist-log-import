@@ -79,7 +79,7 @@ PHPUnit runs on its own test database, never on a site's data.
 wp i18n make-pot . languages/flaghoist-log-import.pot --exclude=node_modules,vendor,tests,src,bin,stubs,dist --headers='{"Report-Msgid-Bugs-To":"https://github.com/webpresencecare/flaghoist-log-import/issues"}'
 ```
 
-**On GitHub** (`.github/workflows/ci.yml`, every push to `main` and every pull request): php -l on PHP 8.4 and 8.5, PHPCS, PHPStan (PHP 8.4), JavaScript and style lint with a fresh build equal to the committed `build/`, PHPUnit multisite and single site on PHP 8.4 and 8.5 against the newest WordPress release and the nightly (`bin/install-wp-tests.sh`), with Flaghoist Log checked out next to this plugin (the tests load it first; `FLAGHOIST_LOG_DIR`). Playwright stays local (it needs a running WordPress site). Wait for the green tick on the commit before tagging a release: a tag `vX.Y.Z` builds `<slug>.zip` (`bin/build-zip.sh`) and publishes the release.
+**On GitHub** (`.github/workflows/ci.yml`, every push to `main` and every pull request): php -l on PHP 8.4, 8.5 and 8.6, PHPCS, PHPStan (PHP 8.4), JavaScript and style lint with a fresh build equal to the committed `build/`, PHPUnit multisite and single site on PHP 8.4, 8.5 and 8.6 against the newest WordPress release and the nightly (`bin/install-wp-tests.sh`), with Flaghoist Log checked out next to this plugin (the tests load it first; `FLAGHOIST_LOG_DIR`). Playwright stays local (it needs a running WordPress site). Wait for the green tick on the commit before tagging a release: a tag `vX.Y.Z` builds `<slug>.zip` (`bin/build-zip.sh`) and publishes the release.
 
 ## Security
 

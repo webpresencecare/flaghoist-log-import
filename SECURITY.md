@@ -55,7 +55,7 @@ Before tagging a release, go through every point for the code that changed since
 
 ### PHP and standards
 
-21. [ ] **PHP 8.4 and 8.5 clean**: no implicitly nullable parameters (`Type $x = null`), no dynamic properties, nothing deprecated.
+21. [ ] **PHP 8.4, 8.5 and 8.6 clean**: no implicitly nullable parameters (`Type $x = null`), no dynamic properties, nothing deprecated.
 22. [ ] **No call home**: no telemetry; every outside request is listed in the README (Outside services), with what starts it and what is sent.
 23. [ ] **Personal data**: exports and job caches stay only until the job is deleted, and everything goes on uninstall; posts that were not public become private entries; the suggested privacy policy text (Settings, Privacy) says what is kept.
 

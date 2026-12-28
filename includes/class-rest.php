@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Rest {
 
 	/** Namespace. */
-	public const NAMESPACE = 'flaghoist-log-import/v1';
+	public const REST_NAMESPACE = 'flaghoist-log-import/v1';
 
 	/** Seconds one step may import for (the runner stops after the post it is on). */
 	public const BUDGET = 20;
@@ -99,7 +99,7 @@ final class Rest {
 			),
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/sources',
 			array(
 				array(
@@ -111,7 +111,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/accounts',
 			array(
 				array(
@@ -123,7 +123,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/jobs',
 			array(
 				array(
@@ -141,7 +141,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/jobs/' . self::ID,
 			array(
 				array(
@@ -160,7 +160,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/jobs/' . self::ID . '/run',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -170,7 +170,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/jobs/' . self::ID . '/cancel',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,

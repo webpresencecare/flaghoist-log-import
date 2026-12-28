@@ -1,7 +1,7 @@
 # Checks every push to main and every pull request (Playwright stays local: it needs a running WordPress site):
-# php -l on PHP 8.4 and 8.5, WordPress coding standards, PHPStan level 8 on PHP 8.4, JavaScript
+# php -l on PHP 8.4, 8.5 and 8.6, WordPress coding standards, PHPStan level 8 on PHP 8.4, JavaScript
 # and style lint with a fresh build equal to the committed build/, PHPUnit (multisite and single site) on the newest
-# WordPress release and the nightly, each with PHP 8.4 and 8.5. A green tick on the commit before tagging a release.
+# WordPress release and the nightly, each with PHP 8.4, 8.5 and 8.6. A green tick on the commit before tagging a release.
 name: CI
 
 on:
@@ -24,10 +24,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.4', '8.5' ]
+        php: [ '8.4', '8.5', '8.6' ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -36,7 +36,9 @@ jobs:
         run: |
           status=0
           while IFS= read -r -d '' f; do
-            out=$(php -l "$f" 2>&1) || { echo "$out"; status=1; }
+            # Anything but this one line fails: php -l ends with success when it only prints a deprecation.
+            out=$(php -d display_errors=1 -d error_reporting=-1 -l "$f" 2>&1) || status=1
+            [ "$out" = "No syntax errors detected in $f" ] || { echo "$out"; status=1; }
           done < <(find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0)
           exit $status
 
@@ -53,7 +55,7 @@ jobs:
           persist-credentials: false
       - name: Flaghoist Log next to the plugin
         run: mv .flaghoist-log ../flaghoist-log
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           coverage: none
@@ -96,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.4', '8.5' ]
+        php: [ '8.4', '8.5', '8.6' ]
         # release: the newest WordPress release (the version sites run); nightly: the next version, to see changes coming.
         wp: [ release, nightly ]
     services:
@@ -125,7 +127,7 @@ jobs:
           persist-credentials: false
       - name: Flaghoist Log next to the plugin
         run: mv .flaghoist-log ../flaghoist-log
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none

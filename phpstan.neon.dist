@@ -4,7 +4,7 @@ parameters:
     level: 8
     phpVersion:
         min: 80400
-        max: 80599
+        max: 80699
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: true
     paths:
